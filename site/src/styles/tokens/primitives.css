@@ -79,12 +79,14 @@
   --shadow-dialog: 0 24px 48px rgb(0 0 0 / 0.24);
   --shadow-rim: inset 0 var(--border) 0 color-mix(in srgb, var(--p-white) var(--p-alpha-16), transparent);
 
-  /* Duration. Feedback is read by scripts only, never by a transition. */
+  /* Duration. Typing and feedback are read by scripts only, never by a transition. */
   --duration-press: 100ms;
   --duration-hover: 150ms;
   --duration-enter: 200ms;
   --duration-panel: 300ms;
   --duration-feedback: 1500ms;
+  /* How long a search box waits after the last key before it asks for suggestions. */
+  --duration-typing: 150ms;
 
   /* Easing. */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);

@@ -86,6 +86,61 @@ test("saturation refuses work even after the browser disconnects", async () => {
   expect((await run(click("/api/places?q=AMS"))).status).toBe(200);
 });
 
+test("a visitor with six pending lookups cannot take another visitor's slot", async () => {
+  let time = 0;
+  const run = demoHandler({ upstream: upstream.url, now: () => time });
+  const entered = Promise.withResolvers<void>();
+  const finish = Promise.withResolvers<void>();
+  answer = async () => {
+    if (requests.length === 6) entered.resolve();
+    if (requests.length <= 6) await finish.promise;
+    return Response.json({ features: [] });
+  };
+
+  const client = new AbortController();
+  const first = run(click("/api/autocomplete?q=Tor", undefined, { signal: client.signal }));
+  const others = Array.from({ length: 5 }, () => run(click("/api/geocode?q=Toronto")));
+  await entered.promise;
+  client.abort();
+  time = 10_000;
+  try {
+    const busy = await run(click("/api/search?q=Toronto"));
+    expect(busy.status).toBe(429);
+    expect(busy.headers.get("Retry-After")).toBe("1");
+    expect(requests).toHaveLength(6);
+    expect((await run(click("/api/autocomplete?q=Paris", "203.0.113.11"))).status).toBe(200);
+  } finally {
+    finish.resolve();
+    await Promise.all([first, ...others]);
+  }
+  expect((await run(click("/api/autocomplete?q=Toronto"))).status).toBe(200);
+});
+
+test("the demo refuses a 25th concurrent lookup even from another IP", async () => {
+  const run = demoHandler({ upstream: upstream.url });
+  const entered = Promise.withResolvers<void>();
+  const finish = Promise.withResolvers<void>();
+  answer = async () => {
+    if (requests.length === 24) entered.resolve();
+    await finish.promise;
+    return Response.json({ features: [] });
+  };
+
+  const pending = Array.from({ length: 24 }, (_, index) =>
+    run(click("/api/autocomplete?q=Toronto", `203.0.113.${index + 1}`)));
+  await entered.promise;
+  try {
+    const busy = await run(click("/api/autocomplete?q=Paris", "203.0.113.25"));
+    expect(busy.status).toBe(503);
+    expect(busy.headers.get("Retry-After")).toBe("1");
+    expect(requests).toHaveLength(24);
+  } finally {
+    finish.resolve();
+    await Promise.all(pending);
+  }
+  expect((await run(click("/api/autocomplete?q=Paris", "203.0.113.25"))).status).toBe(200);
+});
+
 test("accepts legitimate work over a second", async () => {
   const run = demoHandler({ upstream: upstream.url });
   answer = async () => {

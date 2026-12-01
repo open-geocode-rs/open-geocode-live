@@ -1,7 +1,7 @@
 // Timings for scripts, read from the duration tokens, so no script writes a duration of its own.
 
 /** A duration token, named in full by the script that reads it. */
-export type Duration = "--duration-press" | "--duration-hover" | "--duration-enter" | "--duration-panel" | "--duration-feedback";
+export type Duration = "--duration-press" | "--duration-hover" | "--duration-enter" | "--duration-panel" | "--duration-feedback" | "--duration-typing";
 
 /** A duration token in milliseconds, as the page resolves it. */
 export function duration(token: Duration): number {
