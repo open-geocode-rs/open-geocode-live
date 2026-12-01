@@ -1,6 +1,6 @@
 ---
 title: Build a Pack
-description: Build an OpenGeocode Pack from OpenStreetMap for one region or several, add OpenAddresses points or U.S. TIGER data, cap memory and disk use, and resume a stopped build.
+description: Build an OpenGeocode Pack, add data sources, set memory and disk limits, and resume a stopped build.
 ---
 
 A Pack is the one file og answers from.
@@ -33,20 +33,27 @@ og refuses two regions where one contains the other, such as `canada` and `canad
 Build the wider one alone.
 :::
 
-## Add OpenAddresses
+## Add data sources
 
-OpenStreetMap does not have every address.
-To fill the gaps, add `--openaddresses`.
+For better address coverage, use `--openaddresses` for every build where OpenAddresses has data. It adds address points missing from OpenStreetMap.
+
+| Flag | Adds | Requires |
+| --- | --- | --- |
+| `--openaddresses` | OpenAddresses points | API token in `OA_TOKEN` |
+| `--tiger` | U.S. street address ranges and Census geography | U.S. coverage |
+| `--japan-chiban` | Japanese land registry lot points (地番) | Japan coverage |
+| `--overture` | Named places from Overture Maps | DuckDB CLI 2.0 or later on `PATH` |
+
+### Add OpenAddresses
+
+Set `OA_TOKEN` to your OpenAddresses API token before building.
 
 ```sh
 export OA_TOKEN=...
 og build --region canada/ontario --openaddresses
 ```
 
-og adds the OpenAddresses points for the countries the Pack covers, leaving out addresses OpenStreetMap already has.
-It needs an OpenAddresses API token in `OA_TOKEN`.
-
-## Add U.S. TIGER data
+### Add U.S. TIGER data
 
 Add `--tiger` to include Census geography and street address ranges for the U.S. area your Pack covers. The ranges can estimate a coordinate when a house number has no mapped address point.
 
@@ -55,6 +62,12 @@ og build --region us/california --tiger
 ```
 
 Use `--openaddresses --tiger` to include both sources, or [download the USA Pack](/docs/guides/download-packs/) with both already included.
+
+### Add Japan chiban or Overture Places
+
+These two flags require an [engine build from `main`](https://github.com/open-geocode-rs/open-geocode#quickstart).
+
+The first download of the [Japan chiban dataset](https://github.com/open-geocode-rs/open-geocode/releases/tag/japan-chiban-2026-11) is about 400 MB. Overture Places works with regional and planet builds.
 
 ## Memory and disk
 
