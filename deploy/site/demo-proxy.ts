@@ -20,6 +20,7 @@ const aliases: ReadonlyMap<string, keyof typeof paths> = new Map([
 
 const WINDOW_MS = 10_000;
 const REQUESTS_PER_CLIENT = 50;
+const CONCURRENT_PER_CLIENT = 2;
 const MAX_CLIENTS = 10_000;
 const MAX_RESULTS = 10;
 const MAX_RESPONSE_BYTES = 512 * 1024;
@@ -58,7 +59,7 @@ export function demoHandler({
   deadlineMs?: number;
   now?: () => number;
 }) {
-  const clients = new Map<string, { count: number; expires: number }>();
+  const clients = new Map<string, { count: number; expires: number; inFlight: number }>();
   let sweepAt = 0;
   let inFlight = 0;
 
@@ -97,19 +98,27 @@ export function demoHandler({
     const key = version === 6 ? new URL(`http://[${ip}]`).hostname : version === 4 ? ip : "";
     const time = now();
     if (time >= sweepAt) {
-      for (const [client, bucket] of clients) if (bucket.expires <= time) clients.delete(client);
+      for (const [client, bucket] of clients) {
+        if (bucket.expires <= time && bucket.inFlight === 0) clients.delete(client);
+      }
       sweepAt = time + WINDOW_MS;
     }
     let bucket = clients.get(key);
-    if (!bucket || bucket.expires <= time) {
-      if (!bucket && clients.size >= MAX_CLIENTS) return problem(503, "Demo lookup capacity is full", 1);
-      bucket = { count: 0, expires: time + WINDOW_MS };
+    if (!bucket) {
+      if (clients.size >= MAX_CLIENTS) return problem(503, "Demo lookup capacity is full", 1);
+      bucket = { count: 0, expires: time + WINDOW_MS, inFlight: 0 };
       clients.set(key, bucket);
+    } else if (bucket.expires <= time) {
+      bucket.count = 0;
+      bucket.expires = time + WINDOW_MS;
     }
     if (bucket.count >= REQUESTS_PER_CLIENT) {
       return problem(429, "Too many demo lookups. Try again shortly.", Math.ceil((bucket.expires - time) / 1000));
     }
     bucket.count += 1;
+    if (bucket.inFlight >= CONCURRENT_PER_CLIENT) {
+      return problem(429, "Two demo lookups from this IP are already running", 1);
+    }
     if (inFlight >= maxConcurrent) return problem(503, "Demo lookup capacity is full", 1);
 
     const target = new URL(path, upstream);
@@ -120,8 +129,9 @@ export function demoHandler({
       headers.set("X-Og-Site-Focus", "1");
     }
 
-    inFlight += 1;
     const timeout = AbortSignal.timeout(deadlineMs);
+    inFlight += 1;
+    bucket.inFlight += 1;
     try {
       const response = await fetch(target, {
         headers,
@@ -141,6 +151,7 @@ export function demoHandler({
         ? problem(504, "The demo lookup timed out")
         : problem(502, "The lookup service is unavailable");
     } finally {
+      bucket.inFlight -= 1;
       inFlight -= 1;
     }
   };

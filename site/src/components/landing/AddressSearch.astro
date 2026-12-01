@@ -57,11 +57,7 @@ import Input from "../ui/Input.astro";
   type AddressHit = { label: string; name?: string; lat: number; lon: number };
   type Lookup = "autocomplete" | "geocode";
 
-  async function lookup(kind: Lookup, query: string, signal: AbortSignal): Promise<AddressHit[]> {
-    const params = new URLSearchParams({ q: query, limit: "5" });
-    const response = await fetch(`/api/${kind}?${params}`, { signal });
-    if (!response.ok) throw new Error(`Address lookup returned ${response.status}`);
-    const { features }: { features: GeocodeFeature[] } = await response.json();
+  function addressHits(features: GeocodeFeature[]): AddressHit[] {
     return features.map(({ geometry, properties }) => {
       const [lon, lat] = geometry.coordinates;
       const { label, name, context = {} } = properties;
@@ -114,21 +110,29 @@ import Input from "../ui/Input.astro";
   async function search(kind: Lookup) {
     const query = input.value.trim();
     if (!query) return;
-    reset();
-
-    const pending = new AbortController();
-    request = pending;
     if (kind === "geocode") {
+      reset();
       panel.hidden = false;
       status.textContent = "Searching…";
     }
 
+    const pending = new AbortController();
+    request = pending;
+
     try {
-      const matches = await lookup(kind, query, pending.signal);
+      const params = new URLSearchParams({ q: query, limit: "5" });
+      const response = await fetch(`/api/${kind}?${params}`, { signal: pending.signal });
+      if (pending.signal.aborted || !dialog.open) return;
+      if (response.status === 429 || (response.status === 503 && response.headers.has("Retry-After"))) {
+        status.textContent = "Search is busy. Try again shortly.";
+        return;
+      }
+      if (!response.ok) throw new Error(`Address lookup returned ${response.status}`);
+      const { features }: { features: GeocodeFeature[] } = await response.json();
       if (pending.signal.aborted || !dialog.open) return;
 
       panel.hidden = false;
-      hits = matches;
+      hits = addressHits(features);
       status.textContent = hits.length ? "" : "No matching addresses.";
       if (!hits.length) return;
 
@@ -165,7 +169,14 @@ import Input from "../ui/Input.astro";
 
   function suggest() {
     reset();
-    if (input.value.trim()) cancelSuggestion = after("--duration-panel", () => void search("autocomplete"));
+    if (input.value.trim()) {
+      panel.hidden = false;
+      status.textContent = "Searching…";
+      cancelSuggestion = after("--duration-typing", () => {
+        cancelSuggestion = undefined;
+        void search("autocomplete");
+      });
+    }
   }
 
   function select(index: number) {

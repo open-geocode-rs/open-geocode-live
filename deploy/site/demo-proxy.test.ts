@@ -86,6 +86,36 @@ test("saturation refuses work even after the browser disconnects", async () => {
   expect((await run(click("/api/places?q=AMS"))).status).toBe(200);
 });
 
+test("a visitor with two pending lookups cannot take another visitor's slot", async () => {
+  let time = 0;
+  const run = demoHandler({ upstream: upstream.url, now: () => time });
+  const entered = Promise.withResolvers<void>();
+  const finish = Promise.withResolvers<void>();
+  answer = async () => {
+    if (requests.length === 2) entered.resolve();
+    if (requests.length <= 2) await finish.promise;
+    return Response.json({ features: [] });
+  };
+
+  const client = new AbortController();
+  const first = run(click("/api/autocomplete?q=Tor", undefined, { signal: client.signal }));
+  const second = run(click("/api/geocode?q=Toronto"));
+  await entered.promise;
+  client.abort();
+  time = 10_000;
+  try {
+    const busy = await run(click("/api/search?q=Toronto"));
+    expect(busy.status).toBe(429);
+    expect(busy.headers.get("Retry-After")).toBe("1");
+    expect(requests).toHaveLength(2);
+    expect((await run(click("/api/autocomplete?q=Paris", "203.0.113.11"))).status).toBe(200);
+  } finally {
+    finish.resolve();
+    await Promise.all([first, second]);
+  }
+  expect((await run(click("/api/autocomplete?q=Toronto"))).status).toBe(200);
+});
+
 test("accepts legitimate work over a second", async () => {
   const run = demoHandler({ upstream: upstream.url });
   answer = async () => {

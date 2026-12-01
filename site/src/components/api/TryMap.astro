@@ -246,13 +246,15 @@ const optional = fields.filter((field) => !primary.includes(field));
         const response = await fetch(url, { signal });
         if (current.signal.aborted) return;
         if (!response.ok) {
-          status.textContent = response.status === 429
-            ? "Too many lookups. Try again shortly."
+          const busy = response.status === 429 || (response.status === 503 && response.headers.has("Retry-After"));
+          status.textContent = busy
+            ? "Search is busy. Try again shortly."
             : `${response.status} lookup failed. The previous result is still shown.`;
           return;
         }
         const answer: Answer = await response.json();
         if (current.signal.aborted) return;
+        if (suggestions && !Array.isArray(answer.features)) throw new Error("Missing autocomplete features");
         map.show(pointsOf(answer, queryPoint(params)), keep);
         const json = JSON.stringify(answer, null, 2);
         renderJsonCode(output, json);
@@ -300,7 +302,8 @@ const optional = fields.filter((field) => !primary.includes(field));
           if (emptyResponse) emptyResponse.hidden = false;
           status.textContent = "Type an address or place name to see suggestions.";
         } else if (form.checkValidity()) {
-          cancelSuggestion = after("--duration-panel", () => void run());
+          status.textContent = "Updating suggestions…";
+          cancelSuggestion = after("--duration-typing", () => void run());
         } else {
           status.textContent = "Check the parameter values to update suggestions.";
         }

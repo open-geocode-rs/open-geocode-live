@@ -395,7 +395,7 @@ const motionRule = rule("motion", ({ root, say }) => {
       if (layoutProps.test(name) && !(accordion && name === "block-size")) say(d, `${d.prop} animates ${name}, a layout property. Animate transform, opacity or clip-path`);
     }
     if (timeProps.test(d.prop)) {
-      if (/--duration-feedback/.test(d.value)) say(d, "--duration-feedback is for scripts only. Use another --duration-*");
+      for (const m of d.value.matchAll(/--duration-(feedback|typing)\b/g)) say(d, `${m[0]} is for scripts only. Use another --duration-*`);
       const words = valueParser(d.value).nodes.filter((n) => n.type === "word" && /^-?[\d.]+m?s$/.test(n.value));
       for (const w of words) say(d, `${d.prop} holds the time ${w.value}. Use var(--duration-*)`);
     }
