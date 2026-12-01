@@ -1,0 +1,79 @@
+---
+import Button from "../ui/Button.astro";
+
+interface Props {
+  id: string;
+  label: string;
+}
+
+const { id, label } = Astro.props;
+---
+
+<span class="pack-contents" data-pack-contents>
+  <Button
+    variant="quiet"
+    size="sm"
+    icon="info"
+    iconOnly
+    label={label}
+    popovertarget={id}
+    aria-describedby={id}
+  />
+  <span {id} class="pack-tooltip" role="tooltip" popover="auto">
+    <slot />
+  </span>
+</span>
+
+<script>
+  for (const contents of document.querySelectorAll("[data-pack-contents]")) {
+    const trigger = contents.querySelector("button");
+    const tooltip = contents.querySelector<HTMLElement>("[popover]");
+    if (!trigger || !tooltip) continue;
+
+    contents.addEventListener("pointerenter", (event) => {
+      if (event instanceof PointerEvent && event.pointerType === "mouse") tooltip.showPopover();
+    });
+    contents.addEventListener("pointerleave", (event) => {
+      if (event instanceof PointerEvent && event.pointerType === "mouse" && !trigger.matches(":focus-visible")) {
+        tooltip.hidePopover();
+      }
+    });
+    trigger.addEventListener("focus", () => {
+      if (trigger.matches(":focus-visible")) tooltip.showPopover();
+    });
+    trigger.addEventListener("blur", () => {
+      if (!contents.matches(":hover")) tooltip.hidePopover();
+    });
+  }
+</script>
+
+<style>
+  .pack-contents {
+    anchor-scope: --pack-info;
+    display: inline-flex;
+    vertical-align: middle;
+  }
+
+  .pack-contents :global(button) {
+    anchor-name: --pack-info;
+  }
+
+  .pack-tooltip {
+    background: var(--color-surface);
+    border: var(--border) solid var(--color-border-strong);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-raised);
+    color: var(--color-foreground);
+    font: var(--type-ui-sm);
+    inset: auto;
+    margin: 0;
+    max-inline-size: calc(var(--space-24) + var(--space-24) + var(--space-12));
+    padding: var(--space-2) var(--space-3);
+    position: fixed;
+    position-anchor: --pack-info;
+    position-area: bottom span-right;
+    position-try-fallbacks: flip-block, flip-inline;
+    text-align: start;
+    white-space: normal;
+  }
+</style>

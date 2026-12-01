@@ -8,6 +8,7 @@ import Tabs from "../ui/Tabs.astro";
 import Aside from "./Aside.astro";
 import CodeTabs from "./CodeTabs.astro";
 import Heading from "./Heading.astro";
+import PackContents from "./PackContents.astro";
 
 export interface Props {
   nodes: ProseNode[];
@@ -32,6 +33,8 @@ const codeTabIcons = new Map<string, IconName>([
     switch (node.kind) {
       case "html":
         return <Fragment set:html={node.html} />;
+      case "packContents":
+        return <PackContents id={node.id} label={node.label}><Astro.self nodes={node.children} /></PackContents>;
       case "downloadCards":
         return (
           <ul class="download-cards" role="list">

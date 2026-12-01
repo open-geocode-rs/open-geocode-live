@@ -17,6 +17,7 @@ export type Attributes = Record<string, string | true>;
 export type ProseNode =
   | { kind: "html"; html: string }
   | { kind: "downloadCards"; items: { icon?: IconName; content: ProseNode[] }[] }
+  | { kind: "packContents"; id: string; label: string; children: ProseNode[] }
   | { kind: "element"; tag: string; attrs: Attributes; children: ProseNode[] }
   | { kind: "link"; href: string; attrs: Attributes; children: ProseNode[] }
   | { kind: "heading"; level: Level; id: string; label: string; children: ProseNode[] }
@@ -94,6 +95,7 @@ function attributes(el: Element): Attributes {
 
 const special = (el: Element) =>
   el.tagName === "a" ||
+  el.properties.dataPackContents !== undefined ||
   el.tagName === "starlight-tabs" ||
   hasClass(el, "expressive-code") ||
   hasClass(el, "starlight-aside") ||
@@ -218,6 +220,8 @@ export function proseOf(html: string, { stackTables = false, downloadCards = fal
         });
       } else if (node.tagName === "starlight-tabs") {
         push(tabs(node, lastHeading));
+      } else if (typeof node.properties.dataPackContents === "string" && typeof node.properties.ariaLabel === "string") {
+        push({ kind: "packContents", id: node.properties.dataPackContents, label: node.properties.ariaLabel, children: convert(node.children) });
       } else if (node.tagName === "a" && typeof node.properties.href === "string") {
         const { href, ...attrs } = attributes(node);
         push({ kind: "link", href: String(href), attrs, children: convert(node.children) });
