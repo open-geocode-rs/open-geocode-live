@@ -32,6 +32,7 @@ const languages: Record<string, Language> = {
   powershell: "powershell",
   diff: "diff",
   json: "json",
+  js: "js",
   typescript: "typescript",
   txt: "plaintext",
   text: "plaintext",

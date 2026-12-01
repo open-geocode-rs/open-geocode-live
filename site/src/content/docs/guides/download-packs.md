@@ -21,6 +21,29 @@ The USA pack uses schema 11.
 Install a version of OpenGeocode that reads it with the [Quickstart](/docs/quickstart/#1-install-og).
 The [download index](https://downloads.opengeocode.com/) has checksums, data attribution, and an offline lookup example.
 
+## Use the world places index offline
+
+Download `world-places.mmap` from the table above. [Download the offline lookup tool (.zip)](/downloads/world-places-decoder-c75a0585dda4.zip) and extract it into the same directory. Run this with Node.js 22 or later, passing latitude first and longitude second.
+
+```sh
+node lookup.mjs 35.6595 139.7005
+```
+
+This prints `Dōgenzaka 2, Shibuya, Tokyo, Japan`. After setup, lookups run offline.
+
+### Use it in your own code
+
+```js
+import { readFile } from 'node:fs/promises';
+import { PlaceIndex } from './lookup-fast.mjs';
+
+const data = Uint8Array.from(await readFile('world-places.mmap')).buffer;
+const index = new PlaceIndex(data, { places: [] });
+console.log(index.resolve(35.6595, 139.7005)?.label);
+```
+
+Load the index once and reuse it for subsequent lookups.
+
 ## Serve the pack
 
 Serve it from the directory you downloaded it to.
