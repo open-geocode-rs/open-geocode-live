@@ -1,37 +1,39 @@
 ---
 title: Quickstart
-description: Install OpenGeocode, build a Pack for Ontario in about a minute, serve it, and send your first forward and reverse geocoding queries.
+description: Install OpenGeocode, build a pack for Ontario in about a minute, serve it, and send your first forward and reverse geocoding queries.
 ---
 
-Build a Pack for Ontario, Canada, serve it, and send it your first forward and reverse queries.
+Build a pack for Ontario, Canada, serve it, and send it your first forward and reverse queries.
 Any other region in the catalog works the same way.
 
 ## 1. Install og
 
-[Install a prebuilt binary](/docs/installation/) for Linux, macOS or Windows. Prebuilt binaries run without Rust or Cargo.
-The [Cargo option](/docs/installation/#install-with-cargo) requires Rust 1.88 or newer and Cargo.
+[Install a prebuilt binary](/docs/installation/) for Linux, macOS or Windows.
+Prebuilt binaries run without Rust or Cargo.
+The [Cargo option](/docs/installation/#install-with-cargo) needs Cargo and Rust 1.88 or newer.
 
-Both options install two binaries:
+Both options install two binaries.
 
-- `og` builds and serves Packs, and opens the interactive interface.
-- `open-geocode` runs batch CSV geocoding, benchmarks and lower-level Pack tools.
+- `og` builds and serves packs, and opens the interactive interface.
+- `open-geocode` runs batch CSV geocoding, benchmarks and lower-level pack tools.
 
-To check that og was installed, run:
+Check that og is installed.
 
 ```sh
 og --version
 ```
 
-## 2. Build a Pack
+## 2. Build a pack
 
-Build a Pack for Ontario with `og build`. To skip the build, [download the USA Pack](/docs/guides/download-packs/) and follow its serve instructions.
+Build a pack for Ontario with `og build`.
+To skip the build, [download the USA pack](/docs/guides/download-packs/) and serve it as that page shows.
 
 ```sh
 og build --region canada/ontario
 ```
 
-og downloads Ontario's OpenStreetMap extract, then builds a Pack from it.
-It prints one line per step as it goes, and a `Pack ready` line with the Pack's path, record count and size when it is done.
+og downloads Ontario's OpenStreetMap extract, then builds a pack from it.
+It prints a line for each step, then a `Pack ready` line with the pack's path, record count and size.
 
 :::tip[Performance]
 Ontario's 2 million addresses build in about a minute on a 24-core machine, into one 324 MB file.
@@ -39,7 +41,7 @@ Ontario's 2 million addresses build in about a minute on a 24-core machine, into
 
 ## 3. Serve it
 
-Serve the Pack with `og serve`.
+Serve the pack with `og serve`.
 
 ```sh
 og serve canada-ontario
@@ -76,22 +78,20 @@ Each returns a GeoJSON `FeatureCollection`, so the result drops straight into a 
 Each feature carries the matched address, its coordinates, an accuracy tier and a score.
 See [Responses](/docs/responses/) for every field.
 
-You've built a geocoder for Ontario and queried it.
-
 ## Use the interactive interface
 
-og can also do all of this from the terminal.
-Run `og` with no arguments:
+og can also do all of this from an interactive interface in the terminal.
+Run `og` with no arguments.
 
 ```sh
 og
 ```
 
-Pick a region from the catalog, build it, search it, and geocode CSV files, without remembering a flag.
+Pick a region from the catalog, build it, search it and geocode CSV files, without remembering a flag.
 
 ## Next steps
 
-- [Build a Pack](/docs/guides/build-a-pack/): several regions in one Pack, OpenAddresses, memory limits.
-- [Serve the API](/docs/guides/serve/): bind address, health checks and deploying.
-- [Batch geocode a CSV](/docs/guides/batch-csv/): a whole file of addresses, offline.
-- [API reference](/docs/api/): every endpoint and parameter.
+- [Build a pack](/docs/guides/build-a-pack/) covers several regions in one pack, OpenAddresses and memory limits.
+- [Serve the API](/docs/guides/serve/) covers the bind address, health checks and deploying.
+- [Batch geocode a CSV](/docs/guides/batch-csv/) geocodes a whole file of addresses offline.
+- The [API reference](/docs/api/) lists every endpoint and parameter.

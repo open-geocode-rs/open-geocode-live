@@ -1,5 +1,7 @@
 // Checks how the API reference reads schemas the published document does not use yet, so a later edit to the
-// document cannot draw a wrong page without failing here. Loads src/lib/reference.ts as the build does.
+// document cannot draw a wrong page without failing here. Loads src/lib/reference.ts as the build does. Also checks
+// that the Responses page lists every error code the document can answer.
+import { readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -56,6 +58,13 @@ try {
   if (!same(parts, { id: "x1" })) problems.push(`example of an allOf alone is ${JSON.stringify(parts)}`);
 } finally {
   await vite.close();
+}
+
+// Every error code the contract can answer has a row in the Responses page's error table.
+const contract = JSON.parse(readFileSync(join(site, "src/data/openapi.json"), "utf8"));
+const responses = readFileSync(join(site, "src/content/docs/responses.md"), "utf8");
+for (const code of contract.components.schemas.ErrorCode.enum) {
+  if (!responses.includes(`| \`${code}\` |`)) problems.push(`error code ${code} has no row in src/content/docs/responses.md`);
 }
 
 for (const p of problems) console.log(p);

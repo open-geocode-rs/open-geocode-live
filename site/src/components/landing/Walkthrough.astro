@@ -12,7 +12,7 @@ const steps = [
   {
     id: "build",
     label: "Build",
-    title: "Build its Pack",
+    title: "Build its pack",
     cmd: "og build --region canada/ontario",
     text: "Downloads the extract and builds one file in about a minute.",
   },
@@ -95,7 +95,7 @@ const steps = [
     "Building admin areas",
     "Writing places and areas",
     "Writing records",
-    "Building Pack indexes",
+    "Building pack indexes",
     "Training address parser",
   ];
   const WIDTH = Math.max(...STAGES.map((s) => s.length));
@@ -103,9 +103,9 @@ const steps = [
   // Each screen is a list of lines revealed in order after the command is typed.
   const screens: (() => Line[])[] = [
     () => [
-      ...panel("og", [dim("Build and search geocoding Packs from open data")]),
+      ...panel("og", [dim("Build and search geocoding packs from open data")]),
       { html: "", pause: true },
-      ...panel("Build a Pack", [
+      ...panel("Build a pack", [
         dim("  Africa"),
         dim("  Asia"),
         dim("  Europe"),

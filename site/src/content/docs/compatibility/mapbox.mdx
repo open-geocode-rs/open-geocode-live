@@ -22,7 +22,7 @@ If you use `@open-geocode/client/mapbox`, change the client configuration. Your 
 
 Look up [the Library of Congress Thomas Jefferson Building](https://www.loc.gov/visit/directions/).
 
-Serve the [USA Pack](/docs/guides/download-packs/). For TypeScript, [build the SDK from source](/docs/guides/typescript/#install-the-client).
+Serve the [USA pack](/docs/guides/download-packs/). For TypeScript, [install the client](/docs/guides/typescript/#install-the-client).
 
 <Tabs>
 <TabItem label="TypeScript">
@@ -227,7 +227,7 @@ Paths are relative to `/compat/mapbox`.
 
 ## Follow-up requests
 
-Pass the suggestion’s `mapbox_id` to `retrieve()` and reuse the `session_token`. Read GeoJSON coordinates in longitude, latitude order.
+Pass the suggestion's `mapbox_id` to `retrieve()` and reuse the `session_token`. Read GeoJSON coordinates in longitude, latitude order.
 
 ## What OpenGeocode leaves out
 
@@ -235,5 +235,5 @@ Pass the suggestion’s `mapbox_id` to `retrieve()` and reuse the `session_token
 | --- | --- |
 | Geocoding v5 and Directions | Use Geocoding v6 for address lookups. Keep Directions on a routing service. |
 | Route and ETA options | Search Box rejects `route`, `eta_type` and `navigation_profile`. |
-| Mapbox’s POI catalog and category list | OpenGeocode searches places in your Pack and publishes its own list of category IDs in English. |
+| Mapbox's POI catalog and category list | OpenGeocode searches places in your pack and publishes its own list of category IDs in English. |
 | Mapbox-issued feature IDs | Search or suggest on OpenGeocode to get an ID you can retrieve. |

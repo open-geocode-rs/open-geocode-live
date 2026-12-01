@@ -100,7 +100,7 @@ const optional = fields.filter((field) => !primary.includes(field));
     <ResponseDetails hidden={!seedResponse}>
       {autocomplete && <p class="try-empty-response" data-empty-response hidden>Type a query to see its JSON response.</p>}
       <div data-try-response>
-        <CodeBlock variant="numbered" code={seedResponse ?? ""} lang="json" copy />
+        <CodeBlock variant="numbered" code={seedResponse ?? ""} lang="json" copy scroll />
       </div>
     </ResponseDetails>
   </div>
@@ -256,6 +256,7 @@ const optional = fields.filter((field) => !primary.includes(field));
         map.show(pointsOf(answer, queryPoint(params)), keep);
         const json = JSON.stringify(answer, null, 2);
         renderJsonCode(output, json);
+        output.parentElement!.scrollTop = 0;
         source.content.textContent = json;
         details.hidden = responseBody.hidden = false;
         if (emptyResponse) emptyResponse.hidden = true;

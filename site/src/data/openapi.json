@@ -5,7 +5,7 @@
         "description": "A point to route to when going to a result.",
         "properties": {
           "kind": {
-            "description": "What kind of way in it is, as the value of the OpenStreetMap\n`entrance` tag that maps it, such as `main`, `yes`, `service` or\n`staircase`.",
+            "description": "Kind of entrance, as the value of the OpenStreetMap `entrance` tag\nthat maps it. Examples are `main`, `yes`, `service` and `staircase`.",
             "example": "main",
             "type": "string"
           },
@@ -39,10 +39,10 @@
         "type": "string"
       },
       "Address": {
-        "description": "Address parts stated by the source record. Parts the record omits are\nabsent, not filled in from `context`.",
+        "description": "The address parts the source record states. A part the record omits is\nabsent. It is never filled in from `context`.",
         "properties": {
           "areas": {
-            "description": "Areas below the locality, outermost first (OSM `addr:suburb`,\n`addr:quarter`, `addr:neighbourhood`).",
+            "description": "The areas below the locality, outermost first (OSM `addr:suburb`,\n`addr:quarter` and `addr:neighbourhood`).",
             "items": {
               "type": "string"
             },
@@ -58,7 +58,7 @@
             "type": "string"
           },
           "place": {
-            "description": "Named place the house number belongs to where there is no street\n(OSM `addr:place`).",
+            "description": "The named place the house number belongs to where there is no street\n(OSM `addr:place`).",
             "type": "string"
           },
           "postcode": {
@@ -72,7 +72,7 @@
           },
           "street_parts": {
             "$ref": "#/components/schemas/StreetParts",
-            "description": "`street` split into its parts as written. Absent when the street has\nno type or direction to split off, such as `Broadway`."
+            "description": "The parts of `street`, as written. Absent when the street has no type\nor direction to split off, such as `Broadway`."
           },
           "unit": {
             "type": "string"
@@ -81,19 +81,19 @@
         "type": "object"
       },
       "Attribution": {
-        "description": "A data set an answer comes from and how its licence asks it to be\ncredited. OpenStreetMap is always first: every answer's areas and labels\ncome from it.",
+        "description": "A data set an answer comes from, and how its licence asks for credit.\nOpenStreetMap is always first, because every answer's areas and labels\ncome from it.",
         "properties": {
           "licence": {
-            "description": "The licence's name, such as `ODbL 1.0` or `CC BY 4.0`. Absent when\nthe data set's source states none.",
+            "description": "The name of the licence, such as `ODbL 1.0` or `CC BY 4.0`. Absent\nwhen the data set's source states no licence.",
             "type": "string"
           },
           "text": {
-            "description": "Whom to credit, such as `© OpenStreetMap contributors`, or the data\nset's name when its licence asks for no credit or is not known.",
+            "description": "The credit line, such as `© OpenStreetMap contributors`. It is the\ndata set's name when its licence asks for no credit or is not known.",
             "example": "© OpenStreetMap contributors",
             "type": "string"
           },
           "url": {
-            "description": "The licence's terms.",
+            "description": "The URL of the licence terms.",
             "type": "string"
           }
         },
@@ -103,15 +103,15 @@
         "type": "object"
       },
       "BatchSummary": {
-        "description": "How a batch went.",
+        "description": "Outcome counts for a batch.",
         "properties": {
           "failed": {
-            "description": "Items answered with an error.",
+            "description": "Number of items answered with an error.",
             "minimum": 0,
             "type": "integer"
           },
           "succeeded": {
-            "description": "Items answered with a 200.",
+            "description": "Number of items answered with a 200.",
             "minimum": 0,
             "type": "integer"
           },
@@ -128,14 +128,14 @@
         "type": "object"
       },
       "Brand": {
-        "description": "A chain: its name and the number of its `brand:wikidata` item. The item\nis the chain's, never the place's, so it gives the place no importance.",
+        "description": "Chain a place belongs to, with its name and its `brand:wikidata` item. The\nitem is the chain's, never the place's, so it gives the place no importance.",
         "properties": {
           "name": {
             "example": "Esso",
             "type": "string"
           },
           "wikidata": {
-            "description": "Its Wikidata item, such as `Q867662`, a stable id of the chain.",
+            "description": "Wikidata item of the chain, such as `Q867662`. It is a stable id.",
             "example": "Q867662",
             "type": "string"
           }
@@ -149,7 +149,7 @@
         "description": "The building an address is drawn as, when its source maps it as one.",
         "properties": {
           "name": {
-            "description": "Its name, as its `name` tag writes it.",
+            "description": "Name of the building, as its `name` tag writes it.",
             "example": "Google Building 41",
             "type": "string"
           }
@@ -160,7 +160,7 @@
         "description": "Properties shared by forward and reverse results.",
         "properties": {
           "access": {
-            "description": "The points to route to when going to the result, which are the\nentrances OpenStreetMap maps for it. They are the nodes tagged\n`entrance` on the outline of the building or site an address or a\nPOI is drawn with, or the result's own point when its node is so\ntagged. Absent when OpenStreetMap maps none, and on every other\nlayer.",
+            "description": "The points to route to when going to the result, which are the\nentrances OpenStreetMap maps for it. They are the nodes tagged\n`entrance` on the outline of the building or site an address or POI\nis drawn with. When the result's own node is tagged `entrance`, they\nare the result's own point. Absent when OpenStreetMap maps no\nentrance, and on every layer other than address and POI.",
             "example": [
               {
                 "kind": "main",
@@ -178,10 +178,10 @@
           },
           "address": {
             "$ref": "#/components/schemas/Address",
-            "description": "Address parts stated by the source record."
+            "description": "The address parts the source record states."
           },
           "address_lines": {
-            "description": "The address as the lines of a postal address, top to bottom, the way\nthe result's country writes one. The country's address template\nsays which parts go on which line and in what order. Each part is\nwhat `address` states or, where it states none, the area of\n`context`, and a part og has nothing for is left out. A region is\nits ISO 3166-2 short code where the template asks for one. The last\nline names the country as `context.country` does, so `lang` names it\ntoo. Present on an address with its house number, and on a POI that\nstates its street. Absent on every other layer, and on a result in\nno country og has a template for.",
+            "description": "The address as the lines of a postal address, top to bottom, the way\nthe result's country writes one. The country's address template sets\nwhich parts go on which line and in what order. Each part is what\n`address` states. Where `address` states none, the part is the area\nfrom `context`. A part og has nothing for is left out. A region is\nits ISO 3166-2 short code where the template asks for one. The last\nline names the country as `context.country` does, so `lang` sets its\nlanguage too. Present on an address with its house number, and on a\nPOI that states its street. Absent on every other layer, and on a\nresult in no country og has a template for.",
             "example": [
               "10 King Street West",
               "Toronto, ON M5H 1A1",
@@ -193,7 +193,7 @@
             "type": "array"
           },
           "bbox": {
-            "description": "The box around a result that covers more than a point, as `[west,\nsouth, east, north]` in degrees. It holds an area's outline, a\nstreet's line, or the outline a POI is drawn with. It is the\nnarrowest box, so for a result that crosses the antimeridian `west`\nis greater than `east`, and only then. Absent on a result that is\nonly a point.",
+            "description": "The box around a result that covers more than a point, as `[west,\nsouth, east, north]` in degrees. It holds an area's outline, a\nstreet's line, or the outline a POI is drawn with. It is the\nnarrowest such box. `west` is greater than `east` when, and only\nwhen, the result crosses the antimeridian. Absent on a result that is\nonly a point.",
             "example": [
               7.4090279,
               43.7247599,
@@ -208,28 +208,28 @@
           },
           "brand": {
             "$ref": "#/components/schemas/Brand",
-            "description": "The chain a place belongs to, when its name may not say: \"Tankstation\nZanoli\" is an Esso. Present only on places."
+            "description": "The chain a place belongs to, which its name may not show. For\nexample, \"Tankstation Zanoli\" is an Esso. Present only on places."
           },
           "building": {
             "$ref": "#/components/schemas/Building",
-            "description": "The building an address's source draws it as, and its name when it\nhas one. Absent on an address mapped as a point on no building, and\non every other result."
+            "description": "The building an address is drawn as in its source, with the\nbuilding's name when it has one. Absent on an address mapped as a\npoint on no building, and on every result that is not an address."
           },
           "category": {
-            "description": "POI category, such as `amenity:cafe`. Present only on POIs.",
+            "description": "The POI category, such as `amenity:cafe`. Present only on POIs.",
             "type": "string"
           },
           "code": {
-            "description": "ISO code of a result that is an area: on a country its ISO 3166-1\nalpha-2 code, on an area below it its ISO 3166-2 code, as\n`context` gives them. Absent on any other result, and on an area\nthe source data gives no code.",
+            "description": "The ISO code of a result that is an area, as `context` gives it. On a\ncountry, it is the ISO 3166-1 alpha-2 code. On an area below a\ncountry, it is the ISO 3166-2 code. Absent on any other result, and\non an area the source data gives no code for.",
             "example": "MC",
             "type": "string"
           },
           "contact": {
             "$ref": "#/components/schemas/Contact",
-            "description": "How to reach a place: its phone number, website and email, each as\nits source writes it. og rewrites none and does not check that one\nstill answers. Present only on POIs that state at least one."
+            "description": "The phone number, website and email of a place, each as its source\nwrites it. og does not rewrite them or check that they still answer.\nPresent only on POIs that state at least one."
           },
           "context": {
             "$ref": "#/components/schemas/Context",
-            "description": "Administrative areas containing the result."
+            "description": "The administrative areas that contain the result."
           },
           "cuisine": {
             "description": "The kinds of food a place serves, as OpenStreetMap's `cuisine` tag\nlists them, in lower case and in order. Absent on a result that\nstates none.",
@@ -243,39 +243,39 @@
             "type": "array"
           },
           "id": {
-            "description": "Stable ID from the source data, such as `osm:node:123`. Store it to\nfind the record again: it outlives a Pack rebuild.",
+            "description": "The stable ID from the source data, such as `osm:node:123`. It stays\nthe same across pack rebuilds, so it can be stored to find the record\nagain.",
             "type": "string"
           },
           "label": {
-            "description": "One-line display label: `name` followed by its location. With\n`lang`, each part that names the result or one of its areas is that\nname in the language asked, as `name` and `context` are.",
+            "description": "A one-line display label, made of `name` followed by its location.\nWith `lang`, each part that names the result or one of its areas uses\nthe name in the language asked, as `name` and `context` do.",
             "type": "string"
           },
           "layer": {
             "$ref": "#/components/schemas/Layer"
           },
           "name": {
-            "description": "House number and street for an address (`12 King Street West`), or\nthe name of a street, area or POI.",
+            "description": "The house number and street of an address, such as `12 King Street\nWest`, or the name of a street, area or POI.",
             "type": "string"
           },
           "opening_hours": {
-            "description": "When a place is open, in OpenStreetMap's `opening_hours` syntax as\nits source writes it. og does not parse it, so it never says whether\nthe place is open now. Present only on POIs that state it.",
+            "description": "The hours a place is open, in OpenStreetMap's `opening_hours` syntax,\nas its source writes them. og does not parse them, so it never says\nwhether the place is open now. Present only on POIs that state them.",
             "example": "Mo-Fr 08:00-18:00; Sa 09:00-13:00",
             "type": "string"
           },
           "road_class": {
             "$ref": "#/components/schemas/RoadClass",
-            "description": "The class of road a street is, the most important of its ways, such\nas `motorway` or `residential`. Present only on streets."
+            "description": "The road class of a street, such as `motorway` or `residential`. It\nis the class of the most important of the street's ways. Present only\non streets."
           },
           "source": {
             "$ref": "#/components/schemas/Source"
           },
           "street_postcode": {
-            "description": "For an address that states no postcode, the one postcode the other\naddresses of its street state, when they all state the same one. It\nis where the address most likely lies, and `address.postcode` stays\nwhat the source states. Absent on every other result.",
+            "description": "The postcode an address most likely lies in, taken from the other\naddresses of its street. Present only on an address that states no\npostcode, and only when the other addresses of its street all state\nthe same one. `address.postcode` stays what the source states.",
             "example": "94124",
             "type": "string"
           },
           "timezone": {
-            "description": "The IANA name of the timezone the result lies in, such as\n`Europe/Monaco`. Its offset from UTC is the reader's to compute,\nas it changes with the date. An area's is the zone it lies wholly in,\nand any other result's is the zone at its point. Absent on an area\nthat reaches into two zones, where the timezone boundaries name no\nzone or two, and on every result of a Pack built without them.",
+            "description": "The IANA name of the timezone the result lies in, such as\n`Europe/Monaco`. For an area, it is the zone the area lies wholly in.\nFor any other result, it is the zone at the result's point. The UTC\noffset is left to the reader to compute, as it changes with the\ndate. Absent on an area that reaches into two zones, and where the\ntimezone boundaries name no zone or two. Also absent on every result\nof a pack built without timezone boundaries.",
             "example": "Europe/Monaco",
             "type": "string"
           },
@@ -283,7 +283,7 @@
             "additionalProperties": {
               "type": "string"
             },
-            "description": "The result's name in each further language `lang` asks for, by the\ncode as asked. Present only when `lang` names more than one language\nand the result has a name in at least one of the others.",
+            "description": "The result's name in each further language `lang` asks for, keyed by\nthe language code as `lang` writes it. Present only when `lang` names\nmore than one language and the result has a name in at least one of\nthe others.",
             "example": {
               "de": "Genf"
             },
@@ -304,7 +304,7 @@
         "type": "object"
       },
       "Contact": {
-        "description": "How to reach a place, each value as its source writes it: a phone number\nin any spelling, a website with or without its scheme. og rewrites none\nof them and does not check that one still answers.",
+        "description": "Contact details for a place, each value as its source writes it. A phone\nnumber can be in any spelling, and a website can have or lack its scheme.\nog rewrites none of them and does not check that any still answers.",
         "properties": {
           "email": {
             "example": "hello@queenbakery.example",
@@ -338,7 +338,7 @@
           },
           "place": {
             "$ref": "#/components/schemas/ContextArea",
-            "description": "Named area outside the administrative levels, usually an island."
+            "description": "A named area outside the administrative levels, usually an island."
           },
           "region": {
             "$ref": "#/components/schemas/ContextArea"
@@ -358,12 +358,12 @@
       "ContextArea": {
         "properties": {
           "code": {
-            "description": "ISO code of the area. On `country` its ISO 3166-1 alpha-2 code, such\nas `NZ`. On an area below it, its ISO 3166-2 code, such as `CA-ON`,\nwhen the source data gives one.",
+            "description": "The ISO code of the area. On `country`, it is the ISO 3166-1 alpha-2\ncode, such as `NZ`. On an area below the country, it is the ISO\n3166-2 code, such as `CA-ON`, when the source data gives one.",
             "example": "NZ",
             "type": "string"
           },
           "id": {
-            "description": "Stable ID from the source data, as in a result's `id`.",
+            "description": "The stable ID from the source data, in the same form as a result's\n`id`.",
             "type": "string"
           },
           "name": {
@@ -373,7 +373,7 @@
             "additionalProperties": {
               "type": "string"
             },
-            "description": "The area's name in each further language `lang` asks for, by the\ncode as asked. Present only when `lang` names more than one language\nand the area has a name in at least one of the others.",
+            "description": "The area's name in each further language `lang` asks for, keyed by\nthe language code as `lang` writes it. Present only when `lang` names\nmore than one language and the area has a name in at least one of the\nothers.",
             "example": {
               "de": "Genf"
             },
@@ -422,7 +422,7 @@
         "type": "string"
       },
       "ForwardBatch": {
-        "description": "A forward batch's answer: one result per item, in input order.\n\nMirrors the body `http::batch` renders, as [`Problem`] mirrors its own;\nthe contract tests hold the two together.",
+        "description": "Response to a forward batch. It holds one result per item, in input order.",
         "properties": {
           "results": {
             "items": {
@@ -493,7 +493,7 @@
             "type": "array"
           },
           "query": {
-            "description": "Query as received, trimmed, with each run of whitespace collapsed to\none space.",
+            "description": "The query as received, trimmed, with each run of whitespace collapsed\nto one space.",
             "type": "string"
           },
           "version": {
@@ -515,23 +515,23 @@
           {
             "properties": {
               "confidence": {
-                "description": "Probability, from 0 to 1, that this is the address the query asks\nfor. Of results at 0.8, about 8 in 10 are correct. Present only when\nthe Pack is calibrated and the query states a house number, the\nqueries calibration measures. `0` on a `fallback` result.",
+                "description": "The probability, from 0 to 1, that this is the address the query asks\nfor. Of results at 0.8, about 8 in 10 are correct. Present only when\nthe pack is calibrated and the query states a house number. Those are\nthe queries calibration measures. It is `0` on a `fallback` result.",
                 "format": "float",
                 "maximum": 1,
                 "minimum": 0,
                 "type": "number"
               },
               "distance_m": {
-                "description": "Distance from the request's `focus` point in meters. Present only\nwhen the request gives `focus`.",
+                "description": "The distance from the request's `focus` point, in metres. Present\nonly when the request gives `focus`.",
                 "format": "double",
                 "type": "number"
               },
               "fallback": {
-                "description": "`true` when no match was found and the result is the most precise\narea the query names instead: its postcode, a town or other area,\nits region or its country. `layer` says which. Absent otherwise.",
+                "description": "Whether no match was found and the result is the most precise place\nthe query names instead. That place is the street of a house number\nmissing from the data, its postcode, a town or other area, its region\nor its country. `layer` says which. Present only when `true`.",
                 "type": "boolean"
               },
               "highlights": {
-                "description": "The parts of `label` the typed text matched, in order, none\noverlapping. Present on `/autocomplete` results, the only ones found\nby text still being typed. A place suggested for the kind the text\nnames is marked where the typed words lie in its label too. Absent\nwhen no typed word can be placed in the label.",
+                "description": "The ranges of `label` the typed text matched, in order and not\noverlapping. Present only on `/autocomplete` results, as only those\nare found by text still being typed. A place suggested for a kind the\ntext names is also marked where the typed words appear in its label.\nAbsent when no typed word can be placed in the label.",
                 "items": {
                   "$ref": "#/components/schemas/Highlight"
                 },
@@ -539,10 +539,10 @@
               },
               "match": {
                 "$ref": "#/components/schemas/QueryMatch",
-                "description": "How each address part the query states matched the result. Present\non a `/geocode` result when the query states a part. A place found\nbecause the whole query is one of its names states the part it is.\nAbsent on `/places` and `/autocomplete`. A place is sought by its\nname and a suggestion by what is typed so far, which no address\nreading judges."
+                "description": "How each address part the query states matched the result. Present\non a `/geocode` result when the query states a part. When the whole\nquery is one of a place's names, the query states the part that\nplace is. Absent on `/places` and `/autocomplete` results, which no\naddress reading judges. `/places` finds a place by its name, and\n`/autocomplete` suggests from the text typed so far."
               },
               "score": {
-                "description": "Text relevance. Higher is better. Comparable only within one\nresponse: use `confidence` to judge a single result.",
+                "description": "The text relevance of the result. Higher is better. It is comparable\nonly within one response. To judge a single result, use `confidence`.",
                 "format": "float",
                 "type": "number"
               }
@@ -556,22 +556,22 @@
         "description": "Properties of a forward geocoding result."
       },
       "ForwardResult": {
-        "description": "One item's result: `response` when it succeeded, `error` when it failed.",
+        "description": "Result for one item. It holds `response` when the item succeeded and\n`error` when it failed.",
         "properties": {
           "error": {
             "$ref": "#/components/schemas/Problem",
-            "description": "Exactly the Problem `GET` would return for this item."
+            "description": "The same `Problem` that `GET` would return for this item."
           },
           "id": {
-            "description": "The item's `id`, when it sent one.",
+            "description": "The `id` the item sent, if any.",
             "type": "string"
           },
           "response": {
             "$ref": "#/components/schemas/ForwardCollection",
-            "description": "Exactly what `GET` returns for this item."
+            "description": "The same body `GET` returns for this item."
           },
           "status": {
-            "description": "The status `GET` would have answered this item with.",
+            "description": "HTTP status that `GET` would return for this item.",
             "example": 200,
             "format": "int32",
             "minimum": 0,
@@ -584,10 +584,10 @@
         "type": "object"
       },
       "GeocodeItem": {
-        "description": "One item of a `/geocode` batch: `GET /geocode`'s parameters and an `id`.\n\nEvery field is optional here because the request's query string may give\nit for all items. `address` must come from one or the other.",
+        "description": "One item of a `/geocode` batch. It takes the parameters of `GET /geocode`\nplus an `id`.\n\nEvery field is optional here because the query string of the request can\nset it for all items. `address` must come from the item or the query string.",
         "properties": {
           "address": {
-            "description": "The street address on its own: house number and street, without the\ntown or postcode.",
+            "description": "The street address on its own, meaning the house number and street\nwithout the town or postcode.",
             "example": "10 King Street",
             "maxLength": 256,
             "minLength": 1,
@@ -599,7 +599,7 @@
             "type": "string"
           },
           "id": {
-            "description": "Echoed in this item's result, to match it up.",
+            "description": "Identifier for this item, echoed in its result.",
             "example": "row-1",
             "maxLength": 128,
             "type": "string"
@@ -608,7 +608,7 @@
             "$ref": "#/components/schemas/Layer"
           },
           "limit": {
-            "description": "How many candidates to consider before picking the best.",
+            "description": "Number of candidates to consider before picking the best.",
             "maximum": 50,
             "minimum": 0,
             "type": "integer"
@@ -625,7 +625,7 @@
             "type": "string"
           },
           "q": {
-            "description": "The address as free text. Give `q` or the address fields, not both; a\nfield sent empty counts as given.",
+            "description": "The address as free text. Give `q` or the address fields, not both. A\nfield sent empty counts as given.",
             "example": "10 King Street, Toronto",
             "maxLength": 256,
             "type": "string"
@@ -640,7 +640,7 @@
         "type": "object"
       },
       "Highlight": {
-        "description": "A range of a result's `label` that the typed text matched.\n\n`start` and `end` count Unicode scalar values from the start of the\nlabel, `end` exclusive. They are not bytes and not UTF-16 code units, so\na client converts them to the offsets its strings use.\n\nSearch matches typed words against the record, not against the label,\nso each typed word is placed by finding it again in the label, cut into\nwords and folded as the index folds text. `elysee` marks `Élysée`. A\nword still being typed marks only the letters typed so far, and a word\nmatched through a typo marks the whole label word.",
+        "description": "A range of a result's `label` that the typed text matched.\n\n`start` and `end` count Unicode scalar values from the start of the\nlabel. `end` is exclusive. They count neither bytes nor UTF-16 code\nunits, so a client converts them to the offsets its strings use.\n\nSearch matches typed words against the record rather than the label.\nEach typed word is then placed by finding it again in the label, which\nis cut into words and folded the way the index folds text. So `elysee`\nmarks `Élysée`. A word still being typed marks only the letters typed so\nfar. A word matched through a typo marks the whole label word.",
         "properties": {
           "end": {
             "minimum": 0,
@@ -666,7 +666,7 @@
             "type": "string"
           },
           "reason": {
-            "description": "Why it was rejected.",
+            "description": "Reason the parameter was rejected.",
             "example": "must be at most 50",
             "type": "string"
           }
@@ -686,7 +686,7 @@
         "type": "string"
       },
       "JobFormat": {
-        "description": "A job's file format: CSV, or one JSON object a line.",
+        "description": "File format of a job. Either `csv`, or `jsonl` with one JSON object per line.\nAn upload sent as `application/x-ndjson` is read as `jsonl`.",
         "enum": [
           "csv",
           "jsonl"
@@ -694,7 +694,7 @@
         "type": "string"
       },
       "JobState": {
-        "description": "Where a job is: running, or stopped and how.",
+        "description": "State of a job. A job is `running` until it stops as `completed`,\n`cancelled` or `failed`.",
         "enum": [
           "running",
           "completed",
@@ -704,16 +704,16 @@
         "type": "string"
       },
       "JobStatus": {
-        "description": "A job as `GET /jobs/{id}` shows it, and as it is kept on disk.",
+        "description": "Status of a job, as `GET /jobs/{id}` returns it and as the server keeps it\non disk.",
         "properties": {
           "completed_at": {
-            "description": "Unix seconds, once the job stops.",
+            "description": "Time the job stopped, in Unix seconds. Set once the job stops.",
             "format": "int64",
             "minimum": 0,
             "type": "integer"
           },
           "created_at": {
-            "description": "Unix seconds.",
+            "description": "Time the job was created, in Unix seconds.",
             "format": "int64",
             "minimum": 0,
             "type": "integer"
@@ -722,11 +722,11 @@
             "$ref": "#/components/schemas/JobEndpoint"
           },
           "error": {
-            "description": "Why a failed job stopped.",
+            "description": "Reason a failed job stopped.",
             "type": "string"
           },
           "expires_at": {
-            "description": "When the results are deleted. Set once the job stops.",
+            "description": "Time the results are deleted, in Unix seconds. Set once the job stops.",
             "format": "int64",
             "minimum": 0,
             "type": "integer"
@@ -748,7 +748,7 @@
           },
           "summary": {
             "$ref": "#/components/schemas/JobSummary",
-            "description": "Rows answered so far."
+            "description": "Counts of the rows answered so far."
           }
         },
         "required": [
@@ -764,15 +764,15 @@
         "type": "object"
       },
       "JobSummary": {
-        "description": "How a job's rows went.",
+        "description": "Row counts for a job.",
         "properties": {
           "failed": {
-            "description": "Rows answered with an error.",
+            "description": "Number of rows answered with an error.",
             "minimum": 0,
             "type": "integer"
           },
           "succeeded": {
-            "description": "Rows answered with a 200.",
+            "description": "Number of rows answered with a 200.",
             "minimum": 0,
             "type": "integer"
           },
@@ -789,7 +789,7 @@
         "type": "object"
       },
       "Layer": {
-        "description": "Kind of result: an address, a street, a POI, or an area such as a\nlocality or region.",
+        "description": "Kind of result. An `address`, an `interpolation` (a house number placed\non a range or between its neighbours), a `street`, a `postcode`, a `poi`,\nor an area (`place`, `neighbourhood`, `locality`, `district`, `region` or\n`country`).",
         "enum": [
           "address",
           "country",
@@ -823,27 +823,27 @@
         "type": "object"
       },
       "PackInfo": {
-        "description": "Which Pack is served, and how it was built.",
+        "description": "The pack being served and how it was built.",
         "properties": {
           "built_at_unix": {
-            "description": "When the Pack was built, in seconds since the Unix epoch.",
+            "description": "Time the pack was built, in seconds since the Unix epoch.",
             "example": 1793074078,
             "format": "int64",
             "minimum": 0,
             "type": "integer"
           },
           "built_by": {
-            "description": "Version of the `open-geocode` that built the Pack.",
+            "description": "Version of `open-geocode` that built the pack.",
             "example": "0.1.0",
             "type": "string"
           },
           "id": {
-            "description": "Identifies the Pack's content: equal ids, same Pack.",
+            "description": "Id of the pack's content. Equal ids mean the same pack.",
             "example": "ebd8ae77aea58c01",
             "type": "string"
           },
           "schema_version": {
-            "description": "Version of the Pack file format.",
+            "description": "Version of the pack file format.",
             "example": 10,
             "format": "int32",
             "minimum": 0,
@@ -868,10 +868,10 @@
         "type": "string"
       },
       "PlacesItem": {
-        "description": "One item of a `/places` batch: `GET /places`' parameters and an `id`.\n\nEvery field is optional here because the request's query string may give\nit for all items. `q` or `ids` must come from one or the other.",
+        "description": "One item of a `/places` batch. It takes the parameters of `GET /places`\nplus an `id`.\n\nEvery field is optional here because the query string of the request can\nset it for all items. `q` or `ids` must come from the item or the query\nstring.",
         "properties": {
           "bbox": {
-            "description": "`min_lon,min_lat,max_lon,max_lat`.",
+            "description": "Box that results must lie inside, as `min_lon,min_lat,max_lon,max_lat`.",
             "example": "4.73,52.28,5.07,52.43",
             "type": "string"
           },
@@ -886,24 +886,24 @@
             "type": "string"
           },
           "id": {
-            "description": "Echoed in this item's result, to match it up.",
+            "description": "Identifier for this item, echoed in its result.",
             "example": "row-1",
             "maxLength": 128,
             "type": "string"
           },
           "ids": {
-            "description": "Comma-separated stable ids, at most the server's batch item limit\n(1000 by default), checked for this item alone.",
+            "description": "Comma-separated stable ids. This item alone can list up to the\nserver's batch item limit, which defaults to 1000.",
             "example": "osm:node:1383955044",
             "type": "string"
           },
           "limit": {
-            "description": "Maximum number of results. `0`, the default, lets the server choose.",
+            "description": "Maximum number of results. Defaults to `0`, which lets the server\nchoose.",
             "maximum": 50,
             "minimum": 0,
             "type": "integer"
           },
           "q": {
-            "description": "Name of the place, with where it is when known. Give `q` or `ids`,\nnot both; one sent empty counts as given.",
+            "description": "Name of the place, plus its location when known. Give `q` or `ids`,\nnot both. One sent empty counts as given.",
             "example": "Rijksmuseum Amsterdam",
             "maxLength": 256,
             "type": "string"
@@ -912,7 +912,7 @@
         "type": "object"
       },
       "Point": {
-        "description": "GeoJSON Point. `coordinates` is `[lon, lat]`.",
+        "description": "A GeoJSON Point. `coordinates` is `[lon, lat]`.",
         "properties": {
           "coordinates": {
             "items": {
@@ -989,7 +989,7 @@
         "type": "object"
       },
       "QueryMatch": {
-        "description": "How each address part a query states matched one result. A part the\nquery does not state is absent, whatever the result holds for it. Every\nresult fills in parts the query left out, so naming them says nothing.\nThe query's parts are the ones its reading labels, so no query states a\ndistrict. A `country` filter states the country too. A query that is\nwholly one of a place's names states the part that place is, its\n`locality` for a town or a county, its `region`, `postcode`, `country`\nor `street`, and that part is `matched`.\n\nWhat judges each part is listed below.\n\n- `housenumber`: `matched` when the result states the number.\n  `partial` when the number is placed on a range or between its\n  neighbours, or the result states the number the stated one starts\n  with (`407` for `407a`). `unmatched` when a street or an area answers\n  for it.\n- `street`: the query's street words against the words of the result's\n  street, as search counts typos. `matched` when the street has each\n  word, the word an abbreviation stands for, or its abbreviation\n  (`Street` for a street written `St`), and the query writes every word\n  of the street but its type. `partial` when a word is a typo away or\n  missing, or the street has a word the query leaves out (`South Main\n  Street` for `Main St`). `unmatched` when it has none of them or the\n  result has no street.\n- `unit`: `matched` when the result states the unit, else `unmatched`.\n- `locality`: `matched` when an area the result lies in has the name.\n  `partial` when the name is read through a typo, is the postal town of\n  the stated postcode, or is a settlement mapped as a point beside the\n  result, and on a town or county result whose name has a word the\n  query leaves out (`East Providence` for `Providence`). `unmatched` when the result lies elsewhere or the Pack does\n  not know the name.\n- `region` and `country`: `matched` when the result lies in the one\n  named, or in a country the `country` filter names. `partial` when the\n  name is read through a typo. `unmatched` when the Pack does not know\n  the name.\n- `postcode`: `matched` when the result or its street states the\n  postcode. `partial` when one starts the other, or the result only\n  lies where the postcode does. `unmatched` when the result states\n  another or nothing places it.\n\nOn a `fallback` result the parts the area answers for are judged, and\nevery other stated part is `unmatched`.",
+        "description": "How each address part a query states matched one result. A part the\nquery does not state is absent, whatever the result holds for it. Every\nresult fills in parts the query left out, so judging those would say\nnothing. The query's parts are the ones its reading labels, so no query\nstates a district. A `country` filter also states the country. A query\nthat is wholly one of a place's names states the part that place is,\nand that part is `matched`. That part is `locality` for a town or a\ncounty, or `region`, `postcode`, `country` or `street`.\n\nEach part is judged by the rules below.\n\n- `housenumber`: `matched` when the result states the number.\n  `partial` when the number is placed on a range or between its\n  neighbours. Also `partial` when the result states the number the\n  stated one starts with, such as `407` for `407a`. `unmatched` when a\n  street or an area answers for it.\n- `street`: compares the query's street words with the words of the\n  result's street, counting typos as search does. `matched` when the\n  street has each word, the word an abbreviation stands for, or its\n  abbreviation, such as `Street` for a street written `St`. The query\n  must also write every word of the street except its type. `partial`\n  when a word is a typo away or missing. Also `partial` when the street\n  has a word the query leaves out, such as `South Main Street` for `Main\n  St`. `unmatched` when the street has none of the words or the result\n  has no street.\n- `unit`: `matched` when the result states the unit. Otherwise\n  `unmatched`.\n- `locality`: `matched` when an area the result lies in has the name.\n  `partial` when the name is read through a typo, is the postal town of\n  the stated postcode, or is a settlement mapped as a point beside the\n  result. Also `partial` on a town or county result whose name has a\n  word the query leaves out, such as `East Providence` for\n  `Providence`. `unmatched` when the result lies elsewhere or the pack\n  does not know the name.\n- `region` and `country`: `matched` when the result lies in the one\n  named, or in a country the `country` filter names. `partial` when the\n  name is read through a typo. `unmatched` when the pack does not know\n  the name.\n- `postcode`: `matched` when the result or its street states the\n  postcode. `partial` when one starts the other, or when the result only\n  lies where the postcode does. `unmatched` when the result states\n  another postcode or nothing places it there.\n\nOn a `fallback` result, the parts the area answers for are judged as\nabove. Every other stated part is `unmatched`.",
         "properties": {
           "country": {
             "$ref": "#/components/schemas/PartMatch"
@@ -1016,7 +1016,7 @@
         "type": "object"
       },
       "ReverseBatch": {
-        "description": "A reverse batch's answer: one result per item, in input order.",
+        "description": "Response to a reverse batch. It holds one result per item, in input order.",
         "properties": {
           "results": {
             "items": {
@@ -1059,7 +1059,7 @@
         "type": "object"
       },
       "ReverseFeature": {
-        "description": "One reverse geocoding result: the address or street at the point, or an\narea containing it.",
+        "description": "One reverse geocoding result. It is the address or street at the point,\nor an area that contains the point.",
         "properties": {
           "geometry": {
             "$ref": "#/components/schemas/Point"
@@ -1088,7 +1088,7 @@
           },
           "point": {
             "$ref": "#/components/schemas/LonLat",
-            "description": "Queried point."
+            "description": "The queried point."
           },
           "version": {
             "$ref": "#/components/schemas/Version"
@@ -1102,10 +1102,10 @@
         "type": "object"
       },
       "ReverseItem": {
-        "description": "One item of a `/reverse` batch: `GET /reverse`'s parameters and an `id`.\n\n`lon` and `lat` may come from the request's query string instead, for\nevery item.",
+        "description": "One item of a `/reverse` batch. It takes the parameters of `GET /reverse`\nplus an `id`.\n\n`lon` and `lat` can come from the query string of the request instead,\nwhich sets them for every item.",
         "properties": {
           "id": {
-            "description": "Echoed in this item's result, to match it up.",
+            "description": "Identifier for this item, echoed in its result.",
             "example": "row-1",
             "maxLength": 128,
             "type": "string"
@@ -1128,7 +1128,7 @@
             "type": "number"
           },
           "radius": {
-            "description": "How far to look for the nearest address, street or place, in metres.",
+            "description": "Distance to search for the nearest address, street or place, in metres.",
             "example": 150,
             "format": "double",
             "maximum": 1000,
@@ -1146,7 +1146,7 @@
           {
             "properties": {
               "distance_m": {
-                "description": "Distance from the queried point in meters. Present only on the\naddress or street result, not on areas.",
+                "description": "The distance from the queried point, in metres. Present only on an\naddress, interpolation, street or POI result. Absent on areas.",
                 "format": "double",
                 "type": "number"
               }
@@ -1157,22 +1157,22 @@
         "description": "Properties of a reverse geocoding result."
       },
       "ReverseResult": {
-        "description": "One item's result: `response` when it succeeded, `error` when it failed.",
+        "description": "Result for one item. It holds `response` when the item succeeded and\n`error` when it failed.",
         "properties": {
           "error": {
             "$ref": "#/components/schemas/Problem",
-            "description": "Exactly the Problem `GET` would return for this item."
+            "description": "The same `Problem` that `GET` would return for this item."
           },
           "id": {
-            "description": "The item's `id`, when it sent one.",
+            "description": "The `id` the item sent, if any.",
             "type": "string"
           },
           "response": {
             "$ref": "#/components/schemas/ReverseCollection",
-            "description": "Exactly what `GET` returns for this item."
+            "description": "The same body `GET` returns for this item."
           },
           "status": {
-            "description": "The status `GET` would have answered this item with.",
+            "description": "HTTP status that `GET` would return for this item.",
             "example": 200,
             "format": "int32",
             "minimum": 0,
@@ -1185,7 +1185,7 @@
         "type": "object"
       },
       "RoadClass": {
-        "description": "What kind of road a street is, from its OSM `highway` tag, most important\nfirst. A link road (`motorway_link`) is its road's class.",
+        "description": "Kind of road a street is, from its OpenStreetMap `highway` tag. Values are\nlisted most important first. A link road such as `motorway_link` takes the\nclass of its road.",
         "enum": [
           "motorway",
           "trunk",
@@ -1211,7 +1211,7 @@
         "description": "The data set a result comes from.",
         "properties": {
           "dataset": {
-            "description": "`osm`, or an imported data set such as `openaddresses:nz/countrywide`.",
+            "description": "The name of the data set. Either `osm` or an imported data set, such\nas `openaddresses:nz/countrywide`.",
             "example": "osm",
             "type": "string"
           }
@@ -1222,22 +1222,22 @@
         "type": "object"
       },
       "StreetParts": {
-        "description": "The parts of a street name, as written: `W Main St N` is the prefix `W`,\nthe name `Main`, the type `St` and the suffix `N`.",
+        "description": "The parts of a street name, as written. `W Main St N` has the prefix `W`,\nthe name `Main`, the type `St` and the suffix `N`.",
         "properties": {
           "name": {
             "description": "The street's own name, without its type and directions.",
             "type": "string"
           },
           "prefix": {
-            "description": "Direction before the name.",
+            "description": "The direction before the name.",
             "type": "string"
           },
           "suffix": {
-            "description": "Direction after the name.",
+            "description": "The direction after the name.",
             "type": "string"
           },
           "type": {
-            "description": "Street type, such as `Street` or `Ave`.",
+            "description": "The street type, such as `Street` or `Ave`.",
             "type": "string"
           }
         },
@@ -1247,14 +1247,14 @@
         "type": "object"
       },
       "Version": {
-        "description": "API version. Changes only when a field is removed or changes meaning.\nNew optional fields keep the version.",
+        "description": "The API version. It changes only when a field is removed or changes\nmeaning. A new optional field keeps the version.",
         "enum": [
           "1"
         ],
         "type": "string"
       },
       "VersionInfo": {
-        "description": "The server build and the Pack it serves.",
+        "description": "The server build and the pack it serves.",
         "properties": {
           "pack": {
             "$ref": "#/components/schemas/PackInfo"
@@ -1274,7 +1274,7 @@
     }
   },
   "info": {
-    "description": "Forward, autocomplete and reverse geocoding of addresses, served from a Pack built from OpenStreetMap and OpenAddresses.\n\nEvery response is a GeoJSON FeatureCollection. Forward results carry a `score`, and a `confidence` when the Pack is calibrated. Reverse results carry a `distance_m`.\n\nErrors are RFC 9457 problem documents (`application/problem+json`). Branch on `error_code`. `title` and `detail` are prose and may change.",
+    "description": "Forward, autocomplete and reverse geocoding of addresses, served from a pack built from OpenStreetMap and OpenAddresses.\n\nEvery response is a GeoJSON FeatureCollection. Forward results carry a `score`, and a `confidence` when the pack is calibrated. Reverse results carry a `distance_m`.\n\nErrors are RFC 9457 problem documents (`application/problem+json`). Branch on `error_code`. `title` and `detail` are prose and may change.",
     "license": {
       "identifier": "Apache-2.0",
       "name": "Apache-2.0"
@@ -1286,11 +1286,11 @@
   "paths": {
     "/autocomplete": {
       "get": {
-        "description": "Suggests addresses and places for partial text, as a user types, in one\nlist. A query that starts with a house number suggests addresses first; a\nplace whose name starts as the query does comes before the addresses. An\nempty or very short `q` returns no results.\n\nWhen nothing starts as typed, the words are matched in any order, as the\narea a result is in (`starbucks ballard`) and as the words an\nabbreviation stands for (`pike pl mkt`, `2101 n 34`).",
+        "description": "Suggests addresses and places for partial text as a user types, and\nreturns them in one list. A query that starts with a house number\nsuggests addresses first. A place whose name starts with the query comes\nbefore the addresses. An empty or very short `q` returns no results.\n\nWhen nothing starts with the typed text, the words are matched in any\norder. They match the area a result is in (`starbucks ballard`) and the\nwords an abbreviation stands for (`pike pl mkt`, `2101 n 34`).",
         "operationId": "autocomplete",
         "parameters": [
           {
-            "description": "Text typed so far.",
+            "description": "The text typed so far.",
             "example": "10 King St",
             "in": "query",
             "name": "q",
@@ -1301,7 +1301,7 @@
             }
           },
           {
-            "description": "Maximum number of results. `0`, the default, lets the server choose.",
+            "description": "The maximum number of results. Defaults to `0`, which lets the server choose.",
             "in": "query",
             "name": "limit",
             "required": false,
@@ -1312,7 +1312,7 @@
             }
           },
           {
-            "description": "Return only results of this layer: `poi` suggests places alone, any other layer addresses alone. An unknown layer returns `400`.",
+            "description": "Layer to limit results to. `poi` suggests only places, and any other layer suggests only addresses. An unknown layer returns `400`.",
             "in": "query",
             "name": "layer",
             "required": false,
@@ -1321,7 +1321,7 @@
             }
           },
           {
-            "description": "Return only results in these countries, as comma-separated ISO 3166-1 alpha-2 codes. A code that is not two letters returns `400`. A code the Pack does not cover returns no results.",
+            "description": "Countries to limit results to, as comma-separated ISO 3166-1 alpha-2 codes. A code that is not two letters returns `400`. A code the pack does not cover returns no results.",
             "example": "NZ,AU",
             "in": "query",
             "name": "country",
@@ -1341,7 +1341,7 @@
             }
           },
           {
-            "description": "Return only results inside this box, as `min_lon,min_lat,max_lon,max_lat`. The box cannot cross the antimeridian.",
+            "description": "Box to limit results to, as `min_lon,min_lat,max_lon,max_lat`. The box cannot cross the antimeridian.",
             "example": "-79.64,43.58,-79.12,43.86",
             "in": "query",
             "name": "bbox",
@@ -1351,7 +1351,7 @@
             }
           },
           {
-            "description": "Languages to name results and their areas in, as comma-separated language codes. The first names each result and area, falling back to its local name; each other one goes into `translations` where a name in it exists. Repeats count once. A malformed code, or more than 20 distinct codes, returns `400`.",
+            "description": "Languages to name results and their areas in, as comma-separated language codes. The first language names each result and area, falling back to the local name. Names in the other languages go into `translations` where they exist. A repeated code counts once. A malformed code, or more than 20 distinct codes, returns `400`.",
             "example": "fr,de",
             "in": "query",
             "name": "lang",
@@ -1373,7 +1373,7 @@
             "description": "Suggested results, best first.",
             "headers": {
               "X-Request-Id": {
-                "description": "ID the request is logged under: the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
+                "description": "ID the request is logged under. It is the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
                 "schema": {
                   "maxLength": 128,
                   "type": "string"
@@ -1392,7 +1392,7 @@
             "description": "`q` is too long, `limit` is too large, `focus` or `bbox` is out of range, or a parameter is malformed.",
             "headers": {
               "X-Request-Id": {
-                "description": "ID the request is logged under: the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
+                "description": "ID the request is logged under. It is the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
                 "schema": {
                   "maxLength": 128,
                   "type": "string"
@@ -1418,7 +1418,7 @@
                 }
               },
               "X-Request-Id": {
-                "description": "ID the request is logged under: the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
+                "description": "ID the request is logged under. It is the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
                 "schema": {
                   "maxLength": 128,
                   "type": "string"
@@ -1437,7 +1437,7 @@
             "description": "Internal server error.",
             "headers": {
               "X-Request-Id": {
-                "description": "ID the request is logged under: the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
+                "description": "ID the request is logged under. It is the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
                 "schema": {
                   "maxLength": 128,
                   "type": "string"
@@ -1453,10 +1453,10 @@
                 }
               }
             },
-            "description": "The server runs as many lookups as it allows (`busy`; retry after the `Retry-After` header's seconds), or the lookup ran past the server's lookup timeout (`timeout`).",
+            "description": "The server runs as many lookups as it allows (`busy`), or the lookup ran past the server's lookup timeout (`timeout`). On `busy`, retry after the number of seconds in the `Retry-After` header.",
             "headers": {
               "X-Request-Id": {
-                "description": "ID the request is logged under: the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
+                "description": "ID the request is logged under. It is the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
                 "schema": {
                   "maxLength": 128,
                   "type": "string"
@@ -1473,11 +1473,11 @@
     },
     "/geocode": {
       "get": {
-        "description": "Geocodes an address to coordinates, given as free text in `q` or as\nseparate fields. Answers are addresses, streets, postcodes and areas,\nnever places: those are `/places`'.\n\nWith `q`, returns the matches best first, highest `score` first, as many\nas `limit`.\n\nWith the fields, returns the best match or no result. `address` is\nmatched on its own, then checked against `locality`, `region` and\n`postcode`.\n\n- A house number missing from the data is interpolated between its\n  neighbours (`accuracy: interpolated`), or answered with its street\n  (`accuracy: street`).\n- A street matches `postcode` only when postcode data confirms it.\n- A different house is never returned: `10/1367` matches as written or\n  as 1367, never as house 10.\n- `geocoding.query` is the form of the address that matched, which can\n  differ from `address`.",
+        "description": "Finds the coordinates of an address given as free text in `q` or as\nseparate fields. Results are addresses, streets, postcodes and areas. For\nplaces, use `/places`.\n\nWith `q`, returns up to `limit` matches, highest `score` first.\n\nWith the fields, returns the best match or no result. `address` is\nmatched on its own, then checked against `locality`, `region` and\n`postcode`.\n\n- A house number missing from the data is interpolated between its\n  neighbours (`accuracy: interpolated`), or returned as its street\n  (`accuracy: street`).\n- A street matches `postcode` only when postcode data confirms it.\n- A different house is never returned. `10/1367` matches as written or\n  as 1367, never as house 10.\n- `geocoding.query` is the form of the address that matched. It can\n  differ from `address`.",
         "operationId": "geocode",
         "parameters": [
           {
-            "description": "The address as free text, such as a full address. Give `q` or the address fields, not both; a field sent empty counts as given.",
+            "description": "The address as free text, such as a full address. Give `q` or the address fields, not both. A field sent empty counts as given.",
             "example": "10 King Street, Toronto",
             "in": "query",
             "name": "q",
@@ -1498,7 +1498,7 @@
             }
           },
           {
-            "description": "Return only results inside this box, as `min_lon,min_lat,max_lon,max_lat`. The box cannot cross the antimeridian.",
+            "description": "Box to limit results to, as `min_lon,min_lat,max_lon,max_lat`. The box cannot cross the antimeridian.",
             "example": "-79.64,43.58,-79.12,43.86",
             "in": "query",
             "name": "bbox",
@@ -1552,7 +1552,7 @@
             }
           },
           {
-            "description": "With `q`, the most results to return; with the fields, the candidates to consider, of which at most one is returned. `0`, the default, lets the server choose.",
+            "description": "The maximum number of results to return with `q`. With the fields, the number of candidates to consider, of which at most one is returned. Defaults to `0`, which lets the server choose.",
             "in": "query",
             "name": "limit",
             "required": false,
@@ -1563,7 +1563,7 @@
             }
           },
           {
-            "description": "Consider only candidates of this layer. An unknown layer returns `400`.",
+            "description": "Layer to limit candidates to. An unknown layer returns `400`.",
             "in": "query",
             "name": "layer",
             "required": false,
@@ -1572,7 +1572,7 @@
             }
           },
           {
-            "description": "Return only results in these countries, as comma-separated ISO 3166-1 alpha-2 codes. A code that is not two letters returns `400`. A code the Pack does not cover returns no results.",
+            "description": "Countries to limit results to, as comma-separated ISO 3166-1 alpha-2 codes. A code that is not two letters returns `400`. A code the pack does not cover returns no results.",
             "example": "NZ,AU",
             "in": "query",
             "name": "country",
@@ -1582,7 +1582,7 @@
             }
           },
           {
-            "description": "Languages to name results and their areas in, as comma-separated language codes. The first names each result and area, falling back to its local name; each other one goes into `translations` where a name in it exists. Repeats count once. A malformed code, or more than 20 distinct codes, returns `400`.",
+            "description": "Languages to name results and their areas in, as comma-separated language codes. The first language names each result and area, falling back to the local name. Names in the other languages go into `translations` where they exist. A repeated code counts once. A malformed code, or more than 20 distinct codes, returns `400`.",
             "example": "fr,de",
             "in": "query",
             "name": "lang",
@@ -1604,7 +1604,7 @@
             "description": "The matches best first, or no features when nothing matches.",
             "headers": {
               "Accept-Query": {
-                "description": "The media type a QUERY body is read as.",
+                "description": "Media type the server reads a `QUERY` body as.",
                 "schema": {
                   "example": "application/json",
                   "type": "string"
@@ -1618,7 +1618,7 @@
                 }
               },
               "X-Request-Id": {
-                "description": "ID the request is logged under: the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
+                "description": "ID the request is logged under. It is the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
                 "schema": {
                   "maxLength": 128,
                   "type": "string"
@@ -1637,7 +1637,7 @@
             "description": "Neither `q` nor `address` is given, `q` and an address field are both given, `q` or `address` is empty, a field is too long, `limit` is too large, or a parameter is malformed.",
             "headers": {
               "Accept-Query": {
-                "description": "The media type a QUERY body is read as.",
+                "description": "Media type the server reads a `QUERY` body as.",
                 "schema": {
                   "example": "application/json",
                   "type": "string"
@@ -1651,7 +1651,7 @@
                 }
               },
               "X-Request-Id": {
-                "description": "ID the request is logged under: the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
+                "description": "ID the request is logged under. It is the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
                 "schema": {
                   "maxLength": 128,
                   "type": "string"
@@ -1670,7 +1670,7 @@
             "description": "Method not allowed. The route accepts `GET`, and `QUERY` or `POST` for a batch.",
             "headers": {
               "Accept-Query": {
-                "description": "The media type a QUERY body is read as.",
+                "description": "Media type the server reads a `QUERY` body as.",
                 "schema": {
                   "example": "application/json",
                   "type": "string"
@@ -1684,7 +1684,7 @@
                 }
               },
               "X-Request-Id": {
-                "description": "ID the request is logged under: the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
+                "description": "ID the request is logged under. It is the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
                 "schema": {
                   "maxLength": 128,
                   "type": "string"
@@ -1703,7 +1703,7 @@
             "description": "Internal server error.",
             "headers": {
               "Accept-Query": {
-                "description": "The media type a QUERY body is read as.",
+                "description": "Media type the server reads a `QUERY` body as.",
                 "schema": {
                   "example": "application/json",
                   "type": "string"
@@ -1717,7 +1717,7 @@
                 }
               },
               "X-Request-Id": {
-                "description": "ID the request is logged under: the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
+                "description": "ID the request is logged under. It is the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
                 "schema": {
                   "maxLength": 128,
                   "type": "string"
@@ -1733,10 +1733,10 @@
                 }
               }
             },
-            "description": "The server runs as many lookups as it allows (`busy`; retry after the `Retry-After` header's seconds), or the lookup ran past the server's lookup timeout (`timeout`).",
+            "description": "The server runs as many lookups as it allows (`busy`), or the lookup ran past the server's lookup timeout (`timeout`). On `busy`, retry after the number of seconds in the `Retry-After` header.",
             "headers": {
               "Accept-Query": {
-                "description": "The media type a QUERY body is read as.",
+                "description": "Media type the server reads a `QUERY` body as.",
                 "schema": {
                   "example": "application/json",
                   "type": "string"
@@ -1750,7 +1750,7 @@
                 }
               },
               "X-Request-Id": {
-                "description": "ID the request is logged under: the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
+                "description": "ID the request is logged under. It is the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
                 "schema": {
                   "maxLength": 128,
                   "type": "string"
@@ -1765,11 +1765,11 @@
         ]
       },
       "post": {
-        "description": "The body is a JSON array of items, at most the server's item limit (1000\nby default). Each takes the parameters `GET /geocode` takes, plus an\noptional `id` echoed in its result. The request's own query-string\nparameters apply to every item, and an item's own fields override them:\n`?country=CA` scopes every item to Canada.\n`QUERY` takes the same body and answers the same: `POST` is for clients\nthat cannot send `QUERY`.\n\nEach result's `response` is exactly what `GET` returns for its item, and\nits `error` the Problem `GET` would return. Results are in input order,\none per item, and a bad item never fails the batch.",
+        "description": "Runs many `GET /geocode` lookups in one request and returns one result\nper item, in input order. A bad item never fails the batch.\n\nThe body is a JSON array of items, at most the server's item limit. The\nlimit defaults to 1000. Each item takes the parameters `GET /geocode`\ntakes, plus an optional `id` that is echoed in its result. The request's\nown query-string parameters apply to every item, and an item's own fields\noverride them. For example, `?country=CA` scopes every item to Canada.\n`QUERY` takes the same body and gives the same answer. `POST` is for\nclients that cannot send `QUERY`.\n\nEach result's `response` is exactly what `GET` returns for its item, and\nits `error` is the Problem that `GET` would return.",
         "operationId": "geocode_batch",
         "parameters": [
           {
-            "description": "The address as free text. Applies to every item; an item's own field overrides it.",
+            "description": "The address as free text. Applies to every item. An item's own field overrides it.",
             "in": "query",
             "name": "q",
             "required": false,
@@ -1779,7 +1779,7 @@
             }
           },
           {
-            "description": "House number and street, without town or postcode. Applies to every item; an item's own field overrides it.",
+            "description": "House number and street, without town or postcode. Applies to every item. An item's own field overrides it.",
             "in": "query",
             "name": "address",
             "required": false,
@@ -1789,7 +1789,7 @@
             }
           },
           {
-            "description": "City or town. Applies to every item; an item's own field overrides it.",
+            "description": "City or town. Applies to every item. An item's own field overrides it.",
             "in": "query",
             "name": "locality",
             "required": false,
@@ -1799,7 +1799,7 @@
             }
           },
           {
-            "description": "State, province or region. Applies to every item; an item's own field overrides it.",
+            "description": "State, province or region. Applies to every item. An item's own field overrides it.",
             "in": "query",
             "name": "region",
             "required": false,
@@ -1809,7 +1809,7 @@
             }
           },
           {
-            "description": "Postal code. Applies to every item; an item's own field overrides it.",
+            "description": "Postal code. Applies to every item. An item's own field overrides it.",
             "in": "query",
             "name": "postcode",
             "required": false,
@@ -1819,7 +1819,7 @@
             }
           },
           {
-            "description": "Number of candidates to consider. Applies to every item; an item's own field overrides it.",
+            "description": "Number of candidates to consider. Applies to every item. An item's own field overrides it.",
             "in": "query",
             "name": "limit",
             "required": false,
@@ -1830,7 +1830,7 @@
             }
           },
           {
-            "description": "Consider only candidates of this layer. Applies to every item; an item's own field overrides it.",
+            "description": "Layer to limit candidates to. Applies to every item. An item's own field overrides it.",
             "in": "query",
             "name": "layer",
             "required": false,
@@ -1839,7 +1839,7 @@
             }
           },
           {
-            "description": "Comma-separated ISO 3166-1 alpha-2 codes. Applies to every item; an item's own field overrides it.",
+            "description": "Countries to limit results to, as comma-separated ISO 3166-1 alpha-2 codes. Applies to every item. An item's own field overrides it.",
             "example": "CA",
             "in": "query",
             "name": "country",
@@ -1875,7 +1875,7 @@
             "description": "One result per item, in input order.",
             "headers": {
               "Accept-Query": {
-                "description": "The media type a QUERY body is read as.",
+                "description": "Media type the server reads a `QUERY` body as.",
                 "schema": {
                   "example": "application/json",
                   "type": "string"
@@ -1889,7 +1889,7 @@
                 }
               },
               "X-Request-Id": {
-                "description": "ID the request is logged under: the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
+                "description": "ID the request is logged under. It is the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
                 "schema": {
                   "maxLength": 128,
                   "type": "string"
@@ -1908,7 +1908,7 @@
             "description": "The body is not a JSON array of objects, or the query string did not parse.",
             "headers": {
               "Accept-Query": {
-                "description": "The media type a QUERY body is read as.",
+                "description": "Media type the server reads a `QUERY` body as.",
                 "schema": {
                   "example": "application/json",
                   "type": "string"
@@ -1922,7 +1922,7 @@
                 }
               },
               "X-Request-Id": {
-                "description": "ID the request is logged under: the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
+                "description": "ID the request is logged under. It is the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
                 "schema": {
                   "maxLength": 128,
                   "type": "string"
@@ -1941,7 +1941,7 @@
             "description": "Method not allowed. The route accepts `GET`, and `QUERY` or `POST` for a batch.",
             "headers": {
               "Accept-Query": {
-                "description": "The media type a QUERY body is read as.",
+                "description": "Media type the server reads a `QUERY` body as.",
                 "schema": {
                   "example": "application/json",
                   "type": "string"
@@ -1955,7 +1955,7 @@
                 }
               },
               "X-Request-Id": {
-                "description": "ID the request is logged under: the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
+                "description": "ID the request is logged under. It is the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
                 "schema": {
                   "maxLength": 128,
                   "type": "string"
@@ -1971,10 +1971,10 @@
                 }
               }
             },
-            "description": "More items than the server's limit, or a body over its cap.",
+            "description": "The body has more items than the server's limit, or is larger than its size cap.",
             "headers": {
               "Accept-Query": {
-                "description": "The media type a QUERY body is read as.",
+                "description": "Media type the server reads a `QUERY` body as.",
                 "schema": {
                   "example": "application/json",
                   "type": "string"
@@ -1988,7 +1988,7 @@
                 }
               },
               "X-Request-Id": {
-                "description": "ID the request is logged under: the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
+                "description": "ID the request is logged under. It is the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
                 "schema": {
                   "maxLength": 128,
                   "type": "string"
@@ -2007,7 +2007,7 @@
             "description": "The body was not sent as `application/json`.",
             "headers": {
               "Accept-Query": {
-                "description": "The media type a QUERY body is read as.",
+                "description": "Media type the server reads a `QUERY` body as.",
                 "schema": {
                   "example": "application/json",
                   "type": "string"
@@ -2021,7 +2021,7 @@
                 }
               },
               "X-Request-Id": {
-                "description": "ID the request is logged under: the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
+                "description": "ID the request is logged under. It is the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
                 "schema": {
                   "maxLength": 128,
                   "type": "string"
@@ -2040,7 +2040,7 @@
             "description": "The batch failed inside the server.",
             "headers": {
               "Accept-Query": {
-                "description": "The media type a QUERY body is read as.",
+                "description": "Media type the server reads a `QUERY` body as.",
                 "schema": {
                   "example": "application/json",
                   "type": "string"
@@ -2054,7 +2054,7 @@
                 }
               },
               "X-Request-Id": {
-                "description": "ID the request is logged under: the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
+                "description": "ID the request is logged under. It is the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
                 "schema": {
                   "maxLength": 128,
                   "type": "string"
@@ -2070,10 +2070,10 @@
                 }
               }
             },
-            "description": "Every slot batches and jobs share is taken. Retry after the `Retry-After` header's seconds.",
+            "description": "Every slot that batches and jobs share is taken. Retry after the number of seconds in the `Retry-After` header.",
             "headers": {
               "Accept-Query": {
-                "description": "The media type a QUERY body is read as.",
+                "description": "Media type the server reads a `QUERY` body as.",
                 "schema": {
                   "example": "application/json",
                   "type": "string"
@@ -2087,7 +2087,7 @@
                 }
               },
               "X-Request-Id": {
-                "description": "ID the request is logged under: the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
+                "description": "ID the request is logged under. It is the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
                 "schema": {
                   "maxLength": 128,
                   "type": "string"
@@ -2104,14 +2104,14 @@
     },
     "/healthz": {
       "get": {
-        "description": "Returns `200` while the server is running, even before the Pack is loaded.\nUse `/readyz` to check that it can geocode. The body is empty.",
+        "description": "Returns `200` while the server is running, even before the pack is loaded.\nUse `/readyz` to check that it can geocode. The body is empty.",
         "operationId": "healthz",
         "responses": {
           "200": {
             "description": "The server is running.",
             "headers": {
               "X-Request-Id": {
-                "description": "ID the request is logged under: the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
+                "description": "ID the request is logged under. It is the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
                 "schema": {
                   "maxLength": 128,
                   "type": "string"
@@ -2137,7 +2137,7 @@
                 }
               },
               "X-Request-Id": {
-                "description": "ID the request is logged under: the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
+                "description": "ID the request is logged under. It is the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
                 "schema": {
                   "maxLength": 128,
                   "type": "string"
@@ -2154,11 +2154,11 @@
     },
     "/jobs": {
       "post": {
-        "description": "Geocodes every row of a CSV or JSONL upload. Rows are looked up while the\nfile uploads, and their results stream back in this response: CSV in the\norder rows were sent, JSONL in the order they finish, each line with its\n`row`. The results are kept at `Content-Location` for the server's\nretention, 72 hours by default.\n\n- CSV: name the columns with `address` (several, comma-separated, are\n  joined), `locality`, `region` and `postcode`, or `lat` and `lon` for\n  reverse. Without them, the header row's names are matched to common\n  ones (`street`, `city`, `zip`, `latitude` and so on). The output is the\n  input with `geocode batch`'s `geocode_*` columns added.\n- JSONL: each line is a `QUERY /geocode` or `QUERY /reverse` item, and\n  `endpoint` is required.\n\nEvery other query-string parameter, such as `country`, applies to every\nrow. Each row's answer is the one its `GET` returns. Send\n`Prefer: respond-async` to be answered with the job's status once the\nupload is in, instead of with the results.",
+        "description": "Geocodes every row of a CSV or JSONL upload and streams the results back\nin this response. Rows are looked up while the file uploads. CSV results\ncome back in the order rows were sent. JSONL results come back in the\norder rows finish, and each line carries its `row`. The results stay at\n`Content-Location` for the server's retention period. Retention defaults\nto 72 hours.\n\n- For CSV, name the columns with `address`, `locality`, `region` and\n  `postcode`, or with `lat` and `lon` for reverse. `address` takes several\n  comma-separated columns and joins them. When none of these parameters is\n  given, the server matches the header row's names to common ones such as\n  `street`, `city`, `zip` and `latitude`. The output is the input with the\n  `geocode_*` columns of `geocode batch` added.\n- For JSONL, each line is a `QUERY /geocode` or `QUERY /reverse` item.\n  `endpoint` is required.\n\nEvery other query-string parameter, such as `country`, applies to every\nrow. Each row gets the answer its `GET` returns. Send\n`Prefer: respond-async` to get the job's status once the upload is in,\ninstead of the results.",
         "operationId": "create",
         "parameters": [
           {
-            "description": "The lookup every row runs. Required for JSONL; for CSV, inferred from the columns.",
+            "description": "The lookup every row runs. Required for JSONL. For CSV, the server\ninfers it from the columns.",
             "in": "query",
             "name": "endpoint",
             "required": false,
@@ -2167,7 +2167,7 @@
             }
           },
           {
-            "description": "CSV only: the column, or comma-separated columns, holding the address.",
+            "description": "Column, or comma-separated columns, that hold the address. CSV only.",
             "example": "street",
             "in": "query",
             "name": "address",
@@ -2177,7 +2177,7 @@
             }
           },
           {
-            "description": "CSV only: the town column.",
+            "description": "Column that holds the town. CSV only.",
             "in": "query",
             "name": "locality",
             "required": false,
@@ -2186,7 +2186,7 @@
             }
           },
           {
-            "description": "CSV only: the region column.",
+            "description": "Column that holds the region. CSV only.",
             "in": "query",
             "name": "region",
             "required": false,
@@ -2195,7 +2195,7 @@
             }
           },
           {
-            "description": "CSV only: the postcode column.",
+            "description": "Column that holds the postcode. CSV only.",
             "in": "query",
             "name": "postcode",
             "required": false,
@@ -2204,7 +2204,7 @@
             }
           },
           {
-            "description": "CSV only: the latitude column.",
+            "description": "Column that holds the latitude. CSV only.",
             "in": "query",
             "name": "lat",
             "required": false,
@@ -2213,7 +2213,7 @@
             }
           },
           {
-            "description": "CSV only: the longitude column.",
+            "description": "Column that holds the longitude. CSV only.",
             "in": "query",
             "name": "lon",
             "required": false,
@@ -2232,7 +2232,7 @@
             }
           },
           {
-            "description": "`respond-async` to be answered with the job's status once the upload is in.",
+            "description": "Response preference. Send `respond-async` to get the job's status once the upload is in.",
             "example": "respond-async",
             "in": "header",
             "name": "Prefer",
@@ -2242,7 +2242,7 @@
             }
           },
           {
-            "description": "`text/csv` or `application/jsonl`. Defaults to the upload's own format.",
+            "description": "Format of the results. Either `text/csv` or `application/jsonl`. Defaults to the upload's own format.",
             "in": "header",
             "name": "Accept",
             "required": false,
@@ -2264,7 +2264,7 @@
               }
             }
           },
-          "description": "The rows: a CSV with a header row, or one JSON object a line.",
+          "description": "Rows to geocode, as a CSV with a header row or as one JSON object per line.",
           "required": true
         },
         "responses": {
@@ -2284,19 +2284,19 @@
             "description": "The results, streamed as rows finish.",
             "headers": {
               "Content-Location": {
-                "description": "The results, kept for the server's retention.",
+                "description": "Path of the results, kept for the server's retention period.",
                 "schema": {
                   "type": "string"
                 }
               },
               "Location": {
-                "description": "The job.",
+                "description": "Path of the job.",
                 "schema": {
                   "type": "string"
                 }
               },
               "X-Request-Id": {
-                "description": "ID the request is logged under: the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
+                "description": "ID the request is logged under. It is the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
                 "schema": {
                   "maxLength": 128,
                   "type": "string"
@@ -2312,16 +2312,16 @@
                 }
               }
             },
-            "description": "With `Prefer: respond-async`: the upload is in and the job runs.",
+            "description": "Sent with `Prefer: respond-async` once the upload is in. The body is the job's status at that moment, so the job may still be running.",
             "headers": {
               "Location": {
-                "description": "The job.",
+                "description": "Path of the job.",
                 "schema": {
                   "type": "string"
                 }
               },
               "X-Request-Id": {
-                "description": "ID the request is logged under: the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
+                "description": "ID the request is logged under. It is the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
                 "schema": {
                   "maxLength": 128,
                   "type": "string"
@@ -2340,7 +2340,7 @@
             "description": "The CSV has no header row or no column to look up, or a parameter is malformed.",
             "headers": {
               "X-Request-Id": {
-                "description": "ID the request is logged under: the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
+                "description": "ID the request is logged under. It is the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
                 "schema": {
                   "maxLength": 128,
                   "type": "string"
@@ -2366,7 +2366,7 @@
                 }
               },
               "X-Request-Id": {
-                "description": "ID the request is logged under: the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
+                "description": "ID the request is logged under. It is the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
                 "schema": {
                   "maxLength": 128,
                   "type": "string"
@@ -2385,7 +2385,7 @@
             "description": "The declared body is over the server's upload limit.",
             "headers": {
               "X-Request-Id": {
-                "description": "ID the request is logged under: the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
+                "description": "ID the request is logged under. It is the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
                 "schema": {
                   "maxLength": 128,
                   "type": "string"
@@ -2404,7 +2404,7 @@
             "description": "The body is not `text/csv` or `application/jsonl`.",
             "headers": {
               "X-Request-Id": {
-                "description": "ID the request is logged under: the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
+                "description": "ID the request is logged under. It is the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
                 "schema": {
                   "maxLength": 128,
                   "type": "string"
@@ -2420,10 +2420,10 @@
                 }
               }
             },
-            "description": "Every slot batches and jobs share is taken, or the results kept fill the server's job store. Retry after the `Retry-After` header's seconds.",
+            "description": "All slots that batches and jobs share are in use, or kept results fill the server's job store. Retry after the number of seconds in the `Retry-After` header.",
             "headers": {
               "X-Request-Id": {
-                "description": "ID the request is logged under: the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
+                "description": "ID the request is logged under. It is the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
                 "schema": {
                   "maxLength": 128,
                   "type": "string"
@@ -2440,11 +2440,11 @@
     },
     "/jobs/{id}": {
       "delete": {
-        "description": "Cancels the job if it is running, and deletes its results.",
+        "description": "Deletes a job and its results. A running job is cancelled first.",
         "operationId": "delete",
         "parameters": [
           {
-            "description": "The job's id.",
+            "description": "ID of the job.",
             "in": "path",
             "name": "id",
             "required": true,
@@ -2455,10 +2455,10 @@
         ],
         "responses": {
           "204": {
-            "description": "Deleted.",
+            "description": "The job was deleted.",
             "headers": {
               "X-Request-Id": {
-                "description": "ID the request is logged under: the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
+                "description": "ID the request is logged under. It is the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
                 "schema": {
                   "maxLength": 128,
                   "type": "string"
@@ -2477,7 +2477,7 @@
             "description": "No job has this id, or it expired.",
             "headers": {
               "X-Request-Id": {
-                "description": "ID the request is logged under: the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
+                "description": "ID the request is logged under. It is the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
                 "schema": {
                   "maxLength": 128,
                   "type": "string"
@@ -2503,7 +2503,7 @@
                 }
               },
               "X-Request-Id": {
-                "description": "ID the request is logged under: the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
+                "description": "ID the request is logged under. It is the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
                 "schema": {
                   "maxLength": 128,
                   "type": "string"
@@ -2522,7 +2522,7 @@
         "operationId": "status",
         "parameters": [
           {
-            "description": "The job's id.",
+            "description": "ID of the job.",
             "in": "path",
             "name": "id",
             "required": true,
@@ -2543,7 +2543,7 @@
             "description": "The job.",
             "headers": {
               "X-Request-Id": {
-                "description": "ID the request is logged under: the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
+                "description": "ID the request is logged under. It is the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
                 "schema": {
                   "maxLength": 128,
                   "type": "string"
@@ -2562,7 +2562,7 @@
             "description": "No job has this id, or it expired.",
             "headers": {
               "X-Request-Id": {
-                "description": "ID the request is logged under: the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
+                "description": "ID the request is logged under. It is the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
                 "schema": {
                   "maxLength": 128,
                   "type": "string"
@@ -2588,7 +2588,7 @@
                 }
               },
               "X-Request-Id": {
-                "description": "ID the request is logged under: the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
+                "description": "ID the request is logged under. It is the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
                 "schema": {
                   "maxLength": 128,
                   "type": "string"
@@ -2605,11 +2605,11 @@
     },
     "/jobs/{id}/cancel": {
       "post": {
-        "description": "Stops reading and looking up rows. The rows already answered are kept.",
+        "description": "Stops a job from reading and looking up rows, and returns its status. Rows\nalready answered are kept.",
         "operationId": "cancel",
         "parameters": [
           {
-            "description": "The job's id.",
+            "description": "ID of the job.",
             "in": "path",
             "name": "id",
             "required": true,
@@ -2627,10 +2627,10 @@
                 }
               }
             },
-            "description": "The job, stopping.",
+            "description": "The job, as it stops.",
             "headers": {
               "X-Request-Id": {
-                "description": "ID the request is logged under: the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
+                "description": "ID the request is logged under. It is the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
                 "schema": {
                   "maxLength": 128,
                   "type": "string"
@@ -2649,7 +2649,7 @@
             "description": "No job has this id, or it expired.",
             "headers": {
               "X-Request-Id": {
-                "description": "ID the request is logged under: the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
+                "description": "ID the request is logged under. It is the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
                 "schema": {
                   "maxLength": 128,
                   "type": "string"
@@ -2675,7 +2675,7 @@
                 }
               },
               "X-Request-Id": {
-                "description": "ID the request is logged under: the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
+                "description": "ID the request is logged under. It is the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
                 "schema": {
                   "maxLength": 128,
                   "type": "string"
@@ -2696,7 +2696,7 @@
         "operationId": "results",
         "parameters": [
           {
-            "description": "The job's id.",
+            "description": "ID of the job.",
             "in": "path",
             "name": "id",
             "required": true,
@@ -2722,7 +2722,7 @@
             "description": "The results, in the job's output format.",
             "headers": {
               "X-Request-Id": {
-                "description": "ID the request is logged under: the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
+                "description": "ID the request is logged under. It is the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
                 "schema": {
                   "maxLength": 128,
                   "type": "string"
@@ -2741,7 +2741,7 @@
             "description": "No job has this id, or it expired.",
             "headers": {
               "X-Request-Id": {
-                "description": "ID the request is logged under: the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
+                "description": "ID the request is logged under. It is the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
                 "schema": {
                   "maxLength": 128,
                   "type": "string"
@@ -2767,7 +2767,7 @@
                 }
               },
               "X-Request-Id": {
-                "description": "ID the request is logged under: the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
+                "description": "ID the request is logged under. It is the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
                 "schema": {
                   "maxLength": 128,
                   "type": "string"
@@ -2794,7 +2794,7 @@
             "description": "The OpenAPI document.",
             "headers": {
               "X-Request-Id": {
-                "description": "ID the request is logged under: the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
+                "description": "ID the request is logged under. It is the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
                 "schema": {
                   "maxLength": 128,
                   "type": "string"
@@ -2820,7 +2820,7 @@
                 }
               },
               "X-Request-Id": {
-                "description": "ID the request is logged under: the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
+                "description": "ID the request is logged under. It is the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
                 "schema": {
                   "maxLength": 128,
                   "type": "string"
@@ -2837,11 +2837,11 @@
     },
     "/places": {
       "get": {
-        "description": "Finds places (POIs) by name, such as a museum, a station or a shop, and\nthe words of where they are, in `q`. Results are sorted by `score`,\nhighest first. Addresses, streets and areas are `/geocode`'s.\n\nOr finds places and areas by their stable ids in `ids`, such as\n`osm:node:1383955044` from a shared link, a saved place or a map tile.\nResults come in the order asked; an id no record has is left out.",
+        "description": "Finds places (POIs), such as a museum, a station or a shop, by the name\nand the words of where they are, given in `q`. Returns them sorted by\n`score`, highest first. For addresses, streets and areas, use `/geocode`.\n\nWith `ids`, finds places and areas by their stable ids instead, such as\n`osm:node:1383955044` from a shared link, a saved place or a map tile.\nResults come in the order asked. An id that no record has is left out.",
         "operationId": "places",
         "parameters": [
           {
-            "description": "Name of the place, with where it is when known. Give `q` or `ids`, not both; one sent empty counts as given.",
+            "description": "The place name, with where it is when known. Give `q` or `ids`, not both. Either one sent empty counts as given.",
             "example": "Rijksmuseum Amsterdam",
             "in": "query",
             "name": "q",
@@ -2852,7 +2852,7 @@
             }
           },
           {
-            "description": "Comma-separated stable ids of places, areas or streets, at most the server's batch item limit (1000 by default), such as `osm:node:1383955044,osm:way:4`. A street answers to the id of any of its ways; when a place and a street share an id, the place answers.",
+            "description": "Stable ids of places, areas or streets, comma-separated, such as `osm:node:1383955044,osm:way:4`. At most the server's batch item limit, which defaults to 1000. A street matches the id of any of its ways. When a place and a street share an id, the place is returned.",
             "example": "osm:node:1383955044",
             "in": "query",
             "name": "ids",
@@ -2862,7 +2862,7 @@
             }
           },
           {
-            "description": "Maximum number of results. `0`, the default, lets the server choose.",
+            "description": "The maximum number of results. Defaults to `0`, which lets the server choose.",
             "in": "query",
             "name": "limit",
             "required": false,
@@ -2873,7 +2873,7 @@
             }
           },
           {
-            "description": "Return only results in these countries, as comma-separated ISO 3166-1 alpha-2 codes. A code that is not two letters returns `400`. A code the Pack does not cover returns no results.",
+            "description": "Countries to limit results to, as comma-separated ISO 3166-1 alpha-2 codes. A code that is not two letters returns `400`. A code the pack does not cover returns no results.",
             "example": "NL",
             "in": "query",
             "name": "country",
@@ -2893,7 +2893,7 @@
             }
           },
           {
-            "description": "Return only results inside this box, as `min_lon,min_lat,max_lon,max_lat`. The box cannot cross the antimeridian.",
+            "description": "Box to limit results to, as `min_lon,min_lat,max_lon,max_lat`. The box cannot cross the antimeridian.",
             "example": "4.73,52.28,5.07,52.43",
             "in": "query",
             "name": "bbox",
@@ -2903,7 +2903,7 @@
             }
           },
           {
-            "description": "Languages to name results and their areas in, as comma-separated language codes. The first names each result and area, falling back to its local name; each other one goes into `translations` where a name in it exists. Repeats count once. A malformed code, or more than 20 distinct codes, returns `400`.",
+            "description": "Languages to name results and their areas in, as comma-separated language codes. The first language names each result and area, falling back to the local name. Names in the other languages go into `translations` where they exist. A repeated code counts once. A malformed code, or more than 20 distinct codes, returns `400`.",
             "example": "fr,de",
             "in": "query",
             "name": "lang",
@@ -2925,7 +2925,7 @@
             "description": "Matching places, highest `score` first.",
             "headers": {
               "Accept-Query": {
-                "description": "The media type a QUERY body is read as.",
+                "description": "Media type the server reads a `QUERY` body as.",
                 "schema": {
                   "example": "application/json",
                   "type": "string"
@@ -2939,7 +2939,7 @@
                 }
               },
               "X-Request-Id": {
-                "description": "ID the request is logged under: the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
+                "description": "ID the request is logged under. It is the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
                 "schema": {
                   "maxLength": 128,
                   "type": "string"
@@ -2958,7 +2958,7 @@
             "description": "Neither `q` nor `ids` is given, or both are, `q` is empty or too long, `limit` is too large, `focus` or `bbox` is out of range, `ids` names no id, an id is malformed or there are more than the server's batch item limit, or a parameter is malformed.",
             "headers": {
               "Accept-Query": {
-                "description": "The media type a QUERY body is read as.",
+                "description": "Media type the server reads a `QUERY` body as.",
                 "schema": {
                   "example": "application/json",
                   "type": "string"
@@ -2972,7 +2972,7 @@
                 }
               },
               "X-Request-Id": {
-                "description": "ID the request is logged under: the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
+                "description": "ID the request is logged under. It is the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
                 "schema": {
                   "maxLength": 128,
                   "type": "string"
@@ -2991,7 +2991,7 @@
             "description": "Method not allowed. The route accepts `GET`, and `QUERY` or `POST` for a batch.",
             "headers": {
               "Accept-Query": {
-                "description": "The media type a QUERY body is read as.",
+                "description": "Media type the server reads a `QUERY` body as.",
                 "schema": {
                   "example": "application/json",
                   "type": "string"
@@ -3005,7 +3005,7 @@
                 }
               },
               "X-Request-Id": {
-                "description": "ID the request is logged under: the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
+                "description": "ID the request is logged under. It is the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
                 "schema": {
                   "maxLength": 128,
                   "type": "string"
@@ -3024,7 +3024,7 @@
             "description": "Internal server error.",
             "headers": {
               "Accept-Query": {
-                "description": "The media type a QUERY body is read as.",
+                "description": "Media type the server reads a `QUERY` body as.",
                 "schema": {
                   "example": "application/json",
                   "type": "string"
@@ -3038,7 +3038,7 @@
                 }
               },
               "X-Request-Id": {
-                "description": "ID the request is logged under: the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
+                "description": "ID the request is logged under. It is the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
                 "schema": {
                   "maxLength": 128,
                   "type": "string"
@@ -3054,10 +3054,10 @@
                 }
               }
             },
-            "description": "`ids` was given to a Pack built before it had an id catalogue. Rebuild the Pack.",
+            "description": "`ids` was given to a pack built before packs had an id catalogue. Rebuild the pack.",
             "headers": {
               "Accept-Query": {
-                "description": "The media type a QUERY body is read as.",
+                "description": "Media type the server reads a `QUERY` body as.",
                 "schema": {
                   "example": "application/json",
                   "type": "string"
@@ -3071,7 +3071,7 @@
                 }
               },
               "X-Request-Id": {
-                "description": "ID the request is logged under: the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
+                "description": "ID the request is logged under. It is the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
                 "schema": {
                   "maxLength": 128,
                   "type": "string"
@@ -3087,10 +3087,10 @@
                 }
               }
             },
-            "description": "The server runs as many lookups as it allows (`busy`; retry after the `Retry-After` header's seconds), or the lookup ran past the server's lookup timeout (`timeout`).",
+            "description": "The server runs as many lookups as it allows (`busy`), or the lookup ran past the server's lookup timeout (`timeout`). On `busy`, retry after the number of seconds in the `Retry-After` header.",
             "headers": {
               "Accept-Query": {
-                "description": "The media type a QUERY body is read as.",
+                "description": "Media type the server reads a `QUERY` body as.",
                 "schema": {
                   "example": "application/json",
                   "type": "string"
@@ -3104,7 +3104,7 @@
                 }
               },
               "X-Request-Id": {
-                "description": "ID the request is logged under: the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
+                "description": "ID the request is logged under. It is the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
                 "schema": {
                   "maxLength": 128,
                   "type": "string"
@@ -3119,11 +3119,11 @@
         ]
       },
       "post": {
-        "description": "The body is a JSON array of items, at most the server's item limit (1000\nby default). Each takes the parameters `GET /places` takes, `q` or `ids`,\nplus an optional `id` echoed in its result. The request's own\nquery-string parameters apply to every item, and an item's own fields\noverride them: `?country=NL` scopes every item to the Netherlands.\n`QUERY` takes the same body and answers the same: `POST` is for clients\nthat cannot send `QUERY`.\n\nEach result's `response` is exactly what `GET` returns for its item, and\nits `error` the Problem `GET` would return. Results are in input order,\none per item, and a bad item never fails the batch. An item's `ids` is\nheld to the same limit as `GET`'s, the server's item limit, on its own.",
+        "description": "Runs many `GET /places` lookups in one request and returns one result per\nitem, in input order. A bad item never fails the batch.\n\nThe body is a JSON array of items, at most the server's item limit. The\nlimit defaults to 1000. Each item takes the parameters `GET /places`\ntakes, `q` or `ids`, plus an optional `id` that is echoed in its result.\nThe request's own query-string parameters apply to every item, and an\nitem's own fields override them. For example, `?country=NL` scopes every\nitem to the Netherlands. `QUERY` takes the same body and gives the same\nanswer. `POST` is for clients that cannot send `QUERY`.\n\nEach result's `response` is exactly what `GET` returns for its item, and\nits `error` is the Problem that `GET` would return. An item's `ids` is\nheld on its own to the same limit as in `GET`, the server's item limit.",
         "operationId": "places_batch",
         "parameters": [
           {
-            "description": "Name of the place. Applies to every item; an item's own field overrides it.",
+            "description": "The place name. Applies to every item. An item's own field overrides it.",
             "in": "query",
             "name": "q",
             "required": false,
@@ -3133,7 +3133,7 @@
             }
           },
           {
-            "description": "Comma-separated stable ids. Applies to every item; an item's own field overrides it.",
+            "description": "Stable ids, comma-separated. Applies to every item. An item's own field overrides it.",
             "in": "query",
             "name": "ids",
             "required": false,
@@ -3142,7 +3142,7 @@
             }
           },
           {
-            "description": "Maximum number of results. Applies to every item; an item's own field overrides it.",
+            "description": "The maximum number of results. Applies to every item. An item's own field overrides it.",
             "in": "query",
             "name": "limit",
             "required": false,
@@ -3153,7 +3153,7 @@
             }
           },
           {
-            "description": "Comma-separated ISO 3166-1 alpha-2 codes. Applies to every item; an item's own field overrides it.",
+            "description": "Countries to limit results to, as comma-separated ISO 3166-1 alpha-2 codes. Applies to every item. An item's own field overrides it.",
             "example": "NL",
             "in": "query",
             "name": "country",
@@ -3163,7 +3163,7 @@
             }
           },
           {
-            "description": "Point to prefer results near, as `lon,lat`. Applies to every item; an item's own field overrides it.",
+            "description": "Point to prefer results near, as `lon,lat`. Applies to every item. An item's own field overrides it.",
             "in": "query",
             "name": "focus",
             "required": false,
@@ -3172,7 +3172,7 @@
             }
           },
           {
-            "description": "Return only results inside this box, as `min_lon,min_lat,max_lon,max_lat`. Applies to every item; an item's own field overrides it.",
+            "description": "Box to limit results to, as `min_lon,min_lat,max_lon,max_lat`. Applies to every item. An item's own field overrides it.",
             "in": "query",
             "name": "bbox",
             "required": false,
@@ -3207,7 +3207,7 @@
             "description": "One result per item, in input order.",
             "headers": {
               "Accept-Query": {
-                "description": "The media type a QUERY body is read as.",
+                "description": "Media type the server reads a `QUERY` body as.",
                 "schema": {
                   "example": "application/json",
                   "type": "string"
@@ -3221,7 +3221,7 @@
                 }
               },
               "X-Request-Id": {
-                "description": "ID the request is logged under: the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
+                "description": "ID the request is logged under. It is the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
                 "schema": {
                   "maxLength": 128,
                   "type": "string"
@@ -3240,7 +3240,7 @@
             "description": "The body is not a JSON array of objects, or the query string did not parse.",
             "headers": {
               "Accept-Query": {
-                "description": "The media type a QUERY body is read as.",
+                "description": "Media type the server reads a `QUERY` body as.",
                 "schema": {
                   "example": "application/json",
                   "type": "string"
@@ -3254,7 +3254,7 @@
                 }
               },
               "X-Request-Id": {
-                "description": "ID the request is logged under: the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
+                "description": "ID the request is logged under. It is the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
                 "schema": {
                   "maxLength": 128,
                   "type": "string"
@@ -3273,7 +3273,7 @@
             "description": "Method not allowed. The route accepts `GET`, and `QUERY` or `POST` for a batch.",
             "headers": {
               "Accept-Query": {
-                "description": "The media type a QUERY body is read as.",
+                "description": "Media type the server reads a `QUERY` body as.",
                 "schema": {
                   "example": "application/json",
                   "type": "string"
@@ -3287,7 +3287,7 @@
                 }
               },
               "X-Request-Id": {
-                "description": "ID the request is logged under: the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
+                "description": "ID the request is logged under. It is the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
                 "schema": {
                   "maxLength": 128,
                   "type": "string"
@@ -3303,10 +3303,10 @@
                 }
               }
             },
-            "description": "More items than the server's limit, or a body over its cap.",
+            "description": "The body has more items than the server's limit, or is larger than its size cap.",
             "headers": {
               "Accept-Query": {
-                "description": "The media type a QUERY body is read as.",
+                "description": "Media type the server reads a `QUERY` body as.",
                 "schema": {
                   "example": "application/json",
                   "type": "string"
@@ -3320,7 +3320,7 @@
                 }
               },
               "X-Request-Id": {
-                "description": "ID the request is logged under: the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
+                "description": "ID the request is logged under. It is the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
                 "schema": {
                   "maxLength": 128,
                   "type": "string"
@@ -3339,7 +3339,7 @@
             "description": "The body was not sent as `application/json`.",
             "headers": {
               "Accept-Query": {
-                "description": "The media type a QUERY body is read as.",
+                "description": "Media type the server reads a `QUERY` body as.",
                 "schema": {
                   "example": "application/json",
                   "type": "string"
@@ -3353,7 +3353,7 @@
                 }
               },
               "X-Request-Id": {
-                "description": "ID the request is logged under: the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
+                "description": "ID the request is logged under. It is the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
                 "schema": {
                   "maxLength": 128,
                   "type": "string"
@@ -3372,7 +3372,7 @@
             "description": "The batch failed inside the server.",
             "headers": {
               "Accept-Query": {
-                "description": "The media type a QUERY body is read as.",
+                "description": "Media type the server reads a `QUERY` body as.",
                 "schema": {
                   "example": "application/json",
                   "type": "string"
@@ -3386,7 +3386,7 @@
                 }
               },
               "X-Request-Id": {
-                "description": "ID the request is logged under: the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
+                "description": "ID the request is logged under. It is the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
                 "schema": {
                   "maxLength": 128,
                   "type": "string"
@@ -3402,10 +3402,10 @@
                 }
               }
             },
-            "description": "Every slot batches and jobs share is taken. Retry after the `Retry-After` header's seconds.",
+            "description": "Every slot that batches and jobs share is taken. Retry after the number of seconds in the `Retry-After` header.",
             "headers": {
               "Accept-Query": {
-                "description": "The media type a QUERY body is read as.",
+                "description": "Media type the server reads a `QUERY` body as.",
                 "schema": {
                   "example": "application/json",
                   "type": "string"
@@ -3419,7 +3419,7 @@
                 }
               },
               "X-Request-Id": {
-                "description": "ID the request is logged under: the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
+                "description": "ID the request is logged under. It is the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
                 "schema": {
                   "maxLength": 128,
                   "type": "string"
@@ -3436,14 +3436,14 @@
     },
     "/readyz": {
       "get": {
-        "description": "Returns `200` once the Pack is loaded, and `503` before that. The body is\nempty.",
+        "description": "Returns `200` once the pack is loaded, and `503` before that. The body is\nempty.",
         "operationId": "readyz",
         "responses": {
           "200": {
-            "description": "The Pack is loaded.",
+            "description": "The pack is loaded.",
             "headers": {
               "X-Request-Id": {
-                "description": "ID the request is logged under: the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
+                "description": "ID the request is logged under. It is the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
                 "schema": {
                   "maxLength": 128,
                   "type": "string"
@@ -3469,7 +3469,7 @@
                 }
               },
               "X-Request-Id": {
-                "description": "ID the request is logged under: the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
+                "description": "ID the request is logged under. It is the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
                 "schema": {
                   "maxLength": 128,
                   "type": "string"
@@ -3478,10 +3478,10 @@
             }
           },
           "503": {
-            "description": "The Pack is not loaded yet.",
+            "description": "The pack is not loaded yet.",
             "headers": {
               "X-Request-Id": {
-                "description": "ID the request is logged under: the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
+                "description": "ID the request is logged under. It is the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
                 "schema": {
                   "maxLength": 128,
                   "type": "string"
@@ -3528,7 +3528,7 @@
             }
           },
           {
-            "description": "Return only the nearest result of this layer, or for an area layer the area of that layer the point lies in, and no other area. An unknown layer returns `400`.",
+            "description": "Layer to limit results to. Returns only the nearest result of this layer. For an area layer, returns the area of that layer the point lies in, and no other area. An unknown layer returns `400`.",
             "in": "query",
             "name": "layer",
             "required": false,
@@ -3537,7 +3537,7 @@
             }
           },
           {
-            "description": "How many results of `layer` to return, nearest first, up to 50. Default and 0 mean 1. Above 1 it needs `layer`. A point lies in one area of each layer, so an area layer returns at most one.",
+            "description": "The number of results of `layer` to return, nearest first. At most 50. Defaults to 1, and `0` also means 1. A value above 1 requires `layer`. An area layer returns at most one result, since a point lies in one area of each layer.",
             "in": "query",
             "name": "limit",
             "required": false,
@@ -3548,7 +3548,7 @@
             }
           },
           {
-            "description": "How far to look for the nearest address, street or place, in metres, up to 1000. Default 30. Areas hold the point, so it does not bound them.",
+            "description": "The distance to search for the nearest address, street or place, in metres. At most 1000. Defaults to 30. It does not limit areas, since areas contain the point.",
             "example": 150,
             "in": "query",
             "name": "radius",
@@ -3561,7 +3561,7 @@
             }
           },
           {
-            "description": "Languages to name results and their areas in, as comma-separated language codes. The first names each result and area, falling back to its local name; each other one goes into `translations` where a name in it exists. Repeats count once. A malformed code, or more than 20 distinct codes, returns `400`.",
+            "description": "Languages to name results and their areas in, as comma-separated language codes. The first language names each result and area, falling back to the local name. Names in the other languages go into `translations` where they exist. A repeated code counts once. A malformed code, or more than 20 distinct codes, returns `400`.",
             "example": "fr,de",
             "in": "query",
             "name": "lang",
@@ -3583,7 +3583,7 @@
             "description": "Results at the point, most precise first. `features` is empty when nothing is near.",
             "headers": {
               "Accept-Query": {
-                "description": "The media type a QUERY body is read as.",
+                "description": "Media type the server reads a `QUERY` body as.",
                 "schema": {
                   "example": "application/json",
                   "type": "string"
@@ -3597,7 +3597,7 @@
                 }
               },
               "X-Request-Id": {
-                "description": "ID the request is logged under: the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
+                "description": "ID the request is logged under. It is the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
                 "schema": {
                   "maxLength": 128,
                   "type": "string"
@@ -3616,7 +3616,7 @@
             "description": "`lon` or `lat` is missing or out of range, `layer` is unknown, `limit` is out of range or above 1 with no `layer`, or `radius` is out of range.",
             "headers": {
               "Accept-Query": {
-                "description": "The media type a QUERY body is read as.",
+                "description": "Media type the server reads a `QUERY` body as.",
                 "schema": {
                   "example": "application/json",
                   "type": "string"
@@ -3630,7 +3630,7 @@
                 }
               },
               "X-Request-Id": {
-                "description": "ID the request is logged under: the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
+                "description": "ID the request is logged under. It is the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
                 "schema": {
                   "maxLength": 128,
                   "type": "string"
@@ -3649,7 +3649,7 @@
             "description": "Method not allowed. The route accepts `GET`, and `QUERY` or `POST` for a batch.",
             "headers": {
               "Accept-Query": {
-                "description": "The media type a QUERY body is read as.",
+                "description": "Media type the server reads a `QUERY` body as.",
                 "schema": {
                   "example": "application/json",
                   "type": "string"
@@ -3663,7 +3663,7 @@
                 }
               },
               "X-Request-Id": {
-                "description": "ID the request is logged under: the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
+                "description": "ID the request is logged under. It is the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
                 "schema": {
                   "maxLength": 128,
                   "type": "string"
@@ -3682,7 +3682,7 @@
             "description": "Internal server error.",
             "headers": {
               "Accept-Query": {
-                "description": "The media type a QUERY body is read as.",
+                "description": "Media type the server reads a `QUERY` body as.",
                 "schema": {
                   "example": "application/json",
                   "type": "string"
@@ -3696,7 +3696,7 @@
                 }
               },
               "X-Request-Id": {
-                "description": "ID the request is logged under: the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
+                "description": "ID the request is logged under. It is the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
                 "schema": {
                   "maxLength": 128,
                   "type": "string"
@@ -3712,10 +3712,10 @@
                 }
               }
             },
-            "description": "The server runs as many lookups as it allows (`busy`; retry after the `Retry-After` header's seconds), or the lookup ran past the server's lookup timeout (`timeout`).",
+            "description": "The server runs as many lookups as it allows (`busy`), or the lookup ran past the server's lookup timeout (`timeout`). On `busy`, retry after the number of seconds in the `Retry-After` header.",
             "headers": {
               "Accept-Query": {
-                "description": "The media type a QUERY body is read as.",
+                "description": "Media type the server reads a `QUERY` body as.",
                 "schema": {
                   "example": "application/json",
                   "type": "string"
@@ -3729,7 +3729,7 @@
                 }
               },
               "X-Request-Id": {
-                "description": "ID the request is logged under: the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
+                "description": "ID the request is logged under. It is the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
                 "schema": {
                   "maxLength": 128,
                   "type": "string"
@@ -3744,11 +3744,11 @@
         ]
       },
       "post": {
-        "description": "The body is a JSON array of items, at most the server's item limit (1000\nby default). Each takes the parameters `GET /reverse` takes, plus an\noptional `id` echoed in its result.\n`QUERY` takes the same body and answers the same: `POST` is for clients\nthat cannot send `QUERY`.\n\nEach result's `response` is exactly what `GET` returns for its item, and\nits `error` the Problem `GET` would return. Results are in input order,\none per item, and a bad item never fails the batch.",
+        "description": "Runs many `GET /reverse` lookups in one request and returns one result\nper item, in input order. A bad item never fails the batch.\n\nThe body is a JSON array of items, at most the server's item limit. The\nlimit defaults to 1000. Each item takes the parameters `GET /reverse`\ntakes, plus an optional `id` that is echoed in its result. `QUERY` takes\nthe same body and gives the same answer. `POST` is for clients that\ncannot send `QUERY`.\n\nEach result's `response` is exactly what `GET` returns for its item, and\nits `error` is the Problem that `GET` would return.",
         "operationId": "reverse_batch",
         "parameters": [
           {
-            "description": "Longitude in degrees. Applies to every item; an item's own field overrides it.",
+            "description": "Longitude in degrees. Applies to every item. An item's own field overrides it.",
             "in": "query",
             "name": "lon",
             "required": false,
@@ -3760,7 +3760,7 @@
             }
           },
           {
-            "description": "Latitude in degrees. Applies to every item; an item's own field overrides it.",
+            "description": "Latitude in degrees. Applies to every item. An item's own field overrides it.",
             "in": "query",
             "name": "lat",
             "required": false,
@@ -3772,7 +3772,7 @@
             }
           },
           {
-            "description": "Return only results of this layer. Applies to every item; an item's own field overrides it.",
+            "description": "Layer to limit results to. Applies to every item. An item's own field overrides it.",
             "in": "query",
             "name": "layer",
             "required": false,
@@ -3807,7 +3807,7 @@
             "description": "One result per item, in input order.",
             "headers": {
               "Accept-Query": {
-                "description": "The media type a QUERY body is read as.",
+                "description": "Media type the server reads a `QUERY` body as.",
                 "schema": {
                   "example": "application/json",
                   "type": "string"
@@ -3821,7 +3821,7 @@
                 }
               },
               "X-Request-Id": {
-                "description": "ID the request is logged under: the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
+                "description": "ID the request is logged under. It is the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
                 "schema": {
                   "maxLength": 128,
                   "type": "string"
@@ -3840,7 +3840,7 @@
             "description": "The body is not a JSON array of objects, or the query string did not parse.",
             "headers": {
               "Accept-Query": {
-                "description": "The media type a QUERY body is read as.",
+                "description": "Media type the server reads a `QUERY` body as.",
                 "schema": {
                   "example": "application/json",
                   "type": "string"
@@ -3854,7 +3854,7 @@
                 }
               },
               "X-Request-Id": {
-                "description": "ID the request is logged under: the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
+                "description": "ID the request is logged under. It is the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
                 "schema": {
                   "maxLength": 128,
                   "type": "string"
@@ -3873,7 +3873,7 @@
             "description": "Method not allowed. The route accepts `GET`, and `QUERY` or `POST` for a batch.",
             "headers": {
               "Accept-Query": {
-                "description": "The media type a QUERY body is read as.",
+                "description": "Media type the server reads a `QUERY` body as.",
                 "schema": {
                   "example": "application/json",
                   "type": "string"
@@ -3887,7 +3887,7 @@
                 }
               },
               "X-Request-Id": {
-                "description": "ID the request is logged under: the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
+                "description": "ID the request is logged under. It is the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
                 "schema": {
                   "maxLength": 128,
                   "type": "string"
@@ -3903,10 +3903,10 @@
                 }
               }
             },
-            "description": "More items than the server's limit, or a body over its cap.",
+            "description": "The body has more items than the server's limit, or is larger than its size cap.",
             "headers": {
               "Accept-Query": {
-                "description": "The media type a QUERY body is read as.",
+                "description": "Media type the server reads a `QUERY` body as.",
                 "schema": {
                   "example": "application/json",
                   "type": "string"
@@ -3920,7 +3920,7 @@
                 }
               },
               "X-Request-Id": {
-                "description": "ID the request is logged under: the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
+                "description": "ID the request is logged under. It is the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
                 "schema": {
                   "maxLength": 128,
                   "type": "string"
@@ -3939,7 +3939,7 @@
             "description": "The body was not sent as `application/json`.",
             "headers": {
               "Accept-Query": {
-                "description": "The media type a QUERY body is read as.",
+                "description": "Media type the server reads a `QUERY` body as.",
                 "schema": {
                   "example": "application/json",
                   "type": "string"
@@ -3953,7 +3953,7 @@
                 }
               },
               "X-Request-Id": {
-                "description": "ID the request is logged under: the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
+                "description": "ID the request is logged under. It is the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
                 "schema": {
                   "maxLength": 128,
                   "type": "string"
@@ -3972,7 +3972,7 @@
             "description": "The batch failed inside the server.",
             "headers": {
               "Accept-Query": {
-                "description": "The media type a QUERY body is read as.",
+                "description": "Media type the server reads a `QUERY` body as.",
                 "schema": {
                   "example": "application/json",
                   "type": "string"
@@ -3986,7 +3986,7 @@
                 }
               },
               "X-Request-Id": {
-                "description": "ID the request is logged under: the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
+                "description": "ID the request is logged under. It is the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
                 "schema": {
                   "maxLength": 128,
                   "type": "string"
@@ -4002,10 +4002,10 @@
                 }
               }
             },
-            "description": "Every slot batches and jobs share is taken. Retry after the `Retry-After` header's seconds.",
+            "description": "Every slot that batches and jobs share is taken. Retry after the number of seconds in the `Retry-After` header.",
             "headers": {
               "Accept-Query": {
-                "description": "The media type a QUERY body is read as.",
+                "description": "Media type the server reads a `QUERY` body as.",
                 "schema": {
                   "example": "application/json",
                   "type": "string"
@@ -4019,7 +4019,7 @@
                 }
               },
               "X-Request-Id": {
-                "description": "ID the request is logged under: the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
+                "description": "ID the request is logged under. It is the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
                 "schema": {
                   "maxLength": 128,
                   "type": "string"
@@ -4036,7 +4036,7 @@
     },
     "/version": {
       "get": {
-        "description": "Returns the server's version and what identifies the Pack it serves: a\ncontent id, the schema version, and which build made it and when. It\nnames no path.",
+        "description": "Returns the server's version and the details that identify the pack it\nserves. These are a content id, the schema version, and which build made\nthe pack and when. The response names no file path.",
         "operationId": "version",
         "responses": {
           "200": {
@@ -4047,10 +4047,10 @@
                 }
               }
             },
-            "description": "The server and the Pack.",
+            "description": "The server and the pack.",
             "headers": {
               "X-Request-Id": {
-                "description": "ID the request is logged under: the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
+                "description": "ID the request is logged under. It is the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
                 "schema": {
                   "maxLength": 128,
                   "type": "string"
@@ -4076,7 +4076,7 @@
                 }
               },
               "X-Request-Id": {
-                "description": "ID the request is logged under: the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
+                "description": "ID the request is logged under. It is the request's own `X-Request-Id` when it sent one. Include it in bug reports.",
                 "schema": {
                   "maxLength": 128,
                   "type": "string"
@@ -4085,7 +4085,7 @@
             }
           }
         },
-        "summary": "Get the server and Pack versions",
+        "summary": "Get the server and pack versions",
         "tags": [
           "Operations"
         ]
@@ -4104,11 +4104,11 @@
       "name": "Geocoding"
     },
     {
-      "description": "Geocode a whole file, streamed back as it uploads.",
+      "description": "Geocode a whole file. Results stream back while the file uploads.",
       "name": "Jobs"
     },
     {
-      "description": "Health checks, the server and Pack versions, and the OpenAPI document.",
+      "description": "Health checks, the server and pack versions, and the OpenAPI document.",
       "name": "Operations"
     }
   ]

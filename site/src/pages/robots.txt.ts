@@ -16,8 +16,11 @@ const AGENTS = [
   "CCBot",
 ];
 
+const SIGNALS = "search=yes, ai-input=yes, ai-train=yes";
+
 export const GET: APIRoute = ({ site }) => {
-  const groups = ["*", ...AGENTS].map((agent) => `User-agent: ${agent}\nAllow: /`).join("\n\n");
+  // Content Signals (contentsignals.org) let search engines find the content, answers quote it, and models train on it.
+  const groups = ["*", ...AGENTS].map((agent) => `User-agent: ${agent}\nContent-Signal: ${SIGNALS}\nAllow: /`).join("\n\n");
   const sitemap = new URL("sitemap-index.xml", site).href;
   return new Response(`${groups}\n\nSitemap: ${sitemap}\n`, {
     headers: { "Content-Type": "text/plain; charset=utf-8" },

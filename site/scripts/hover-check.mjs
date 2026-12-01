@@ -16,11 +16,11 @@ if (!process.argv.includes("--no-build")) {
 
 // Rows of neighbouring hover targets, each read by its fill.
 const rows = [
-  { page: "/docs/", name: "docs header links", selector: "header .header-link" },
+  { page: "/docs/", name: "docs header links", selector: "header .header-nav .header-link" },
   { page: "/docs/", name: "sidebar links", selector: ".nav-link", limit: 6 },
   { page: "/docs/api/operations/autocomplete/", name: "page actions", selector: "[data-copy-markdown], .actions summary" },
   { page: "/docs/api/operations/autocomplete/", name: "request panel controls", selector: "[data-snippet-picker] summary, [data-copy-request]" },
-  { page: "/", name: "landing header menus", selector: ".og-nav .og-menu > .button", bands: ".og-nav .og-menu-panel" },
+  { page: "/", name: "landing header pills", selector: ".og-nav .og-menu > .button, .og-actions > .button, .og-github-full .button" },
 ];
 
 const problems = [];

@@ -3,9 +3,11 @@ title: Responses
 description: Native forward and reverse lookups return GeoJSON FeatureCollections. This page explains the feature properties, layers, accuracy tiers, score and confidence, and the RFC 9457 error format.
 ---
 
-The native forward and reverse endpoints return GeoJSON `FeatureCollection` objects. Forward results include a ranking score. Reverse results include the distance from the query point in metres.
+The native forward and reverse endpoints return GeoJSON `FeatureCollection` objects.
+Forward results include a ranking score.
+Reverse results include the distance from the query point in metres.
 
-Look up the Empire State Building on the [USA Pack](/docs/guides/download-packs/).
+Look up the Empire State Building on the [USA pack](/docs/guides/download-packs/).
 
 ```sh
 curl --get 'http://127.0.0.1:8080/geocode' \
@@ -114,12 +116,12 @@ Coordinates are `[longitude, latitude]`, as GeoJSON requires.
 
 ## Layers
 
-`layer` says what kind of record a feature is: `address`, `street`, `interpolation`, `postcode`, `poi`, `place`, `neighbourhood`, `locality`, `district`, `region` or `country`.
-Pass `layer=` to `/geocode`, `/autocomplete` or `/reverse` to only get one kind.
+`layer` is the kind of record a feature is, one of `address`, `street`, `interpolation`, `postcode`, `poi`, `place`, `neighbourhood`, `locality`, `district`, `region` or `country`.
+Pass `layer=` to `/geocode`, `/autocomplete` or `/reverse` to get only one kind.
 
 ## Accuracy
 
-`accuracy` says how the point relates to the thing it names, from most to least precise:
+`accuracy` says how the point relates to the thing it names, from most to least precise.
 
 | accuracy | The point is |
 | --- | --- |
@@ -132,27 +134,35 @@ Pass `layer=` to `/geocode`, `/autocomplete` or `/reverse` to only get one kind.
 ## Score and confidence
 
 - `score` ranks results within one response, highest first.
-  It is not a probability, and it can't be compared across queries or Packs.
+  It is not a probability, and it can't be compared across queries or packs.
   To judge a single result, use `confidence`, or `accuracy` and `layer`.
 - `confidence` is the probability, from 0 to 1, that the result is the address the query asks for.
   Of results at 0.8, about 8 in 10 are correct.
-  It is only present on a Pack calibrated with `open-geocode geocode calibrate`, which fits it to held-out address points.
+  It is only present on a pack calibrated with `open-geocode geocode calibrate`, which fits it to held-out address points.
 - `fallback` is `true` when nothing matched and the result is the most precise area the query names instead, such as its postcode or town.
   Its `confidence` is 0.
 
 ## Errors
 
 Errors are [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457) problem documents, served as `application/problem+json`.
-Branch on `error_code`, which is one of a fixed set. `title` and `detail` are prose and may be reworded.
+Branch on `error_code`, which is one of a fixed set.
+`title` and `detail` are prose and may be reworded.
 
-| error_code | Meaning |
-| --- | --- |
-| `invalid_query` | The query text can't be searched. |
-| `invalid_coordinate` | A longitude or latitude is out of range. |
-| `limit_too_large` | `limit` is above the maximum. |
-| `malformed_parameter` | A parameter couldn't be parsed. |
-| `not_found` | No such endpoint. |
-| `method_not_allowed` | The API is GET-only. |
-| `internal_error` | Something failed on the server. |
+| error_code | Status | Meaning | What to do |
+| --- | --- | --- | --- |
+| `invalid_query` | 400 | The query is missing, empty or can't be searched. | Fix the query. `detail` says what is wrong. |
+| `invalid_coordinate` | 400 | A longitude or latitude is out of range. | Fix the coordinate named in `invalid_params`. |
+| `limit_too_large` | 400 | `limit` is above the maximum. | Lower `limit`. |
+| `malformed_parameter` | 400 | A parameter couldn't be parsed, or two parameters can't be used together. | Fix the parameter named in `detail` or `invalid_params`. |
+| `malformed_body` | 400 | A batch body isn't valid JSON, or isn't an array of lookups. | Fix the body. `detail` says what is wrong. |
+| `not_found` | 404 | No such endpoint, or no job with that id. A job's results expire. | Check the path or the job id. |
+| `method_not_allowed` | 405 | The endpoint doesn't take this HTTP method. | Use a method listed in the `Allow` header. |
+| `too_many_items` | 413 | A batch has more than 1,000 lookups. | Split the batch. |
+| `body_too_large` | 413 | The request body is over the size limit. | Send a smaller body. |
+| `unsupported_media_type` | 415 | The body was sent with the wrong `Content-Type`. | Send the type `detail` names. |
+| `busy` | 503 | The server is answering as many requests as it can. | Retry after the seconds in the `Retry-After` header. |
+| `timeout` | 503 | The lookup took longer than the server allows. | Retry. If it keeps failing, report it with `request_id`. |
+| `pack_outdated` | 501 | The pack was built before this feature, such as looking places up by id. | Rebuild the pack with the current og. |
+| `internal_error` | 500 | Something failed on the server. | Report it with `request_id`. |
 
 The full schemas are in the [API reference](/docs/api/) and in [`/openapi.json`](/openapi.json).

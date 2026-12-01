@@ -99,8 +99,8 @@ export default defineConfig({
           description,
           details: [
             "- Also known as open-geocode (the crate, repository and batch binary) and og (the CLI).",
-            "- Two binaries: `og` builds a Pack for a region and serves it; `open-geocode` adds batch CSV geocoding, benchmarks and lower-level Pack tools.",
-            "- A Pack is one file. The HTTP API is GET-only and answers GeoJSON FeatureCollections; errors are RFC 9457 problem documents.",
+            "- Two binaries: `og` builds a pack for a region and serves it; `open-geocode` adds batch CSV geocoding, benchmarks and lower-level pack tools.",
+            "- A pack is one file. Single lookups are GET, batches are QUERY or POST, and answers are GeoJSON FeatureCollections; errors are RFC 9457 problem documents.",
             "- The machine-readable contract is the OpenAPI 3.1 document at /openapi.json.",
           ].join("\n"),
           optionalLinks: [
@@ -125,8 +125,8 @@ export default defineConfig({
             "docs/compatibility/precisely",
           ],
         },
-        { label: "Reference", items: ["docs/responses", "docs/benchmarks"] },
-        // The API reference pages are our own, made from the OpenAPI document in public/.
+        { label: "Reference", items: ["docs/responses", "docs/benchmarks", "docs/changelog"] },
+        // The API reference pages are our own, made from the OpenAPI document in src/data/.
         apiSidebarGroup("API reference"),
       ],
     }),

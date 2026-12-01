@@ -3,7 +3,7 @@ title: Batch geocode a CSV
 description: Geocode every row of a CSV file offline with OpenGeocode. Choose address columns and fallbacks, check answers against city, region and postcode columns, and read the audit file.
 ---
 
-`open-geocode geocode batch` reads a CSV, geocodes each row against a Pack, and writes the same rows back with latitude and longitude columns.
+`open-geocode geocode batch` reads a CSV, geocodes each row against a pack, and writes the same rows back with latitude and longitude columns.
 Nothing leaves your machine, and there is no per-row fee.
 
 ```sh
@@ -22,25 +22,28 @@ In og's demo recording, a CSV of 4,000 Luxembourg addresses matched every row in
 
 ## Outputs
 
-- `--output`: your input columns, unchanged, with `lat` and `lon` added or filled in. Rename them with `--lat-column` and `--lon-column`.
-- `--audit`: how each row was answered: status, the query sent, score, confidence, layer, accuracy, the matched label and address parts, and the source record. Use it to review rows that matched poorly.
+- `--output` has your input columns unchanged, with `lat` and `lon` added or filled in.
+  Rename them with `--lat-column` and `--lon-column`.
+- `--audit` has how each row was answered.
+  That is its status, the query sent, score, confidence, layer, accuracy, the matched label and address parts, and the source record.
+  Use it to review rows that matched poorly.
 
 ## Choosing columns
 
-- `--address-fields` lists the columns that are joined into one query, comma-separated.
-  Repeat the option to add fallbacks, tried in order:
+- `--address-fields` lists the columns joined into one query, comma-separated.
+  Repeat the option to add fallbacks, which are tried in order.
 
   ```sh
   --address-fields street,city,postal_code --address-fields street,city
   ```
 
-- `--locality-field`, `--region-field` and `--postcode-field` name columns that are used to check that an answer is in the right place.
+- `--locality-field`, `--region-field` and `--postcode-field` name the columns og checks an answer's place against.
 
 ## Narrowing answers
 
 | Option | What it does |
 | --- | --- |
-| `--country <codes>` | ISO 3166-1 alpha-2 codes to answer from, comma-separated. Defaults to every country in the Pack. |
+| `--country <codes>` | ISO 3166-1 alpha-2 codes to answer from, comma-separated. Defaults to every country in the pack. |
 | `--layer <layer>` | Only answer with one layer, for example `address`. |
 | `--limit <n>` | How many candidates to inspect per query. Defaults to 10; `0` uses the engine's default. |
 
@@ -51,4 +54,4 @@ In og's demo recording, a CSV of 4,000 Luxembourg addresses matched every row in
 
 ## From the interactive interface
 
-Running `og` with no arguments also lets you pick a Pack and geocode a CSV file without writing the command out.
+Run `og` with no arguments to pick a pack and geocode a CSV file without typing the command.

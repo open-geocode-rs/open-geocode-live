@@ -22,7 +22,7 @@ If you use `@open-geocode/client/here`, change the client configuration. Your ex
 
 Look up [the San Francisco Museum of Modern Art](https://www.sfmoma.org/about/contact-us/).
 
-Serve the [USA Pack](/docs/guides/download-packs/). For TypeScript, [build the SDK from source](/docs/guides/typescript/#install-the-client).
+Serve the [USA pack](/docs/guides/download-packs/). For TypeScript, [install the client](/docs/guides/typescript/#install-the-client).
 
 <Tabs>
 <TabItem label="TypeScript">
@@ -158,11 +158,11 @@ Paths are relative to `/compat/here`.
 | Batch notifications | `/v7/batch/notifications` | Callbacks require an allowed host configured with `serve --hook-host`. |
 | Batch status endpoints | `GET /v7/version`, `GET /v7/health` | Version and health of the batch service. |
 
-Discover, Autosuggest and Browse can search along a HERE flexible polyline. Category and cuisine filters match the mappings and data available in the Pack.
+Discover, Autosuggest and Browse can search along a HERE flexible polyline. Category and cuisine filters match the mappings and data available in the pack.
 
 ## Follow-up requests
 
-Send a result’s `id` to `lookup()`. If Autosuggest returns a suggested query instead of an ID, run that query first. Poll the server that created a batch job to get its status, results and errors.
+Send a result's `id` to `lookup()`. If Autosuggest returns a suggested query instead of an ID, run that query first. Poll the server that created a batch job to get its status, results and errors.
 
 ## What OpenGeocode leaves out
 
