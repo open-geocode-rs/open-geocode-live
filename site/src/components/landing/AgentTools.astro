@@ -1,0 +1,62 @@
+<script>
+  // WebMCP: lets an agent in the visitor's browser geocode through the page, as its own address search does. It calls
+  // the same rate-limited demo lookups, so it opens nothing a plain request could not reach.
+  type Tool = {
+    name: string;
+    title: string;
+    description: string;
+    inputSchema: object;
+    annotations: { readOnlyHint: boolean; untrustedContentHint: boolean };
+    execute: (input: { address?: unknown; limit?: unknown }, options: { signal: AbortSignal }) => Promise<unknown>;
+  };
+  type ModelContext = { registerTool(tool: Tool, options?: { signal?: AbortSignal }): Promise<void> };
+  type GeocodeAnswer = {
+    geocoding?: { attribution?: { text: string }[] };
+    features: {
+      geometry: { coordinates: [number, number] };
+      properties: { label: string; layer?: string; accuracy?: string };
+    }[];
+  };
+
+  const MAX_RESULTS = 5;
+  const modelContext = (document as Document & { modelContext?: ModelContext }).modelContext;
+
+  if (modelContext) {
+    void modelContext.registerTool({
+      name: "geocode_address",
+      title: "Geocode an address",
+      description:
+        "Finds the coordinates of an address or place name with OpenGeocode, best match first. " +
+        "Returns each match's label, latitude, longitude, layer and accuracy, and the data's attribution.",
+      inputSchema: {
+        type: "object",
+        properties: {
+          address: { type: "string", description: "The address as free text, such as 10 King Street, Toronto.", maxLength: 256 },
+          limit: { type: "integer", description: "How many matches to return.", minimum: 1, maximum: MAX_RESULTS, default: 3 },
+        },
+        required: ["address"],
+      },
+      // Map names are written by anyone who edits OpenStreetMap, so an agent should not follow text inside them.
+      annotations: { readOnlyHint: true, untrustedContentHint: true },
+      async execute(input, { signal }) {
+        const address = typeof input.address === "string" ? input.address.trim().slice(0, 256) : "";
+        if (!address) throw new Error("Give an address to geocode.");
+        const limit = Math.min(Math.max(Math.trunc(Number(input.limit) || 3), 1), MAX_RESULTS);
+        const response = await fetch(`/api/geocode?${new URLSearchParams({ q: address, limit: String(limit) })}`, { signal });
+        if (response.status === 429) throw new Error("Too many lookups from this browser. Try again shortly.");
+        if (!response.ok) throw new Error(`The lookup failed with HTTP ${response.status}.`);
+        const answer: GeocodeAnswer = await response.json();
+        return {
+          matches: answer.features.map(({ geometry, properties }) => ({
+            label: properties.label,
+            lat: geometry.coordinates[1],
+            lon: geometry.coordinates[0],
+            layer: properties.layer,
+            accuracy: properties.accuracy,
+          })),
+          attribution: (answer.geocoding?.attribution ?? []).map((a) => a.text),
+        };
+      },
+    });
+  }
+</script>

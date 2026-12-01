@@ -22,7 +22,7 @@ If you use `@open-geocode/client/precisely`, change the client configuration. Yo
 
 Look up [the Space Needle](https://www.spaceneedle.com/contact).
 
-Serve the [USA Pack](/docs/guides/download-packs/). For TypeScript, [build the SDK from source](/docs/guides/typescript/#install-the-client).
+Serve the [USA pack](/docs/guides/download-packs/). For TypeScript, [install the client](/docs/guides/typescript/#install-the-client).
 
 <Tabs>
 <TabItem label="TypeScript">
@@ -270,13 +270,13 @@ Paths are relative to `/compat/precisely`.
 
 ## Follow-up requests
 
-Send the candidate’s `PB_KEY` and country to Lookup. For a bulk job, request an upload URL, upload the file, then submit its `fileId`. Poll the status URL and download the results from the server that created the job.
+Send the candidate's `PB_KEY` and country to Lookup. For a bulk job, request an upload URL, upload the file, then submit its `fileId`. Poll the status URL and download the results from the server that created the job.
 
 ## What OpenGeocode leaves out
 
 | Feature | What happens on OpenGeocode |
 | --- | --- |
 | Precisely-issued keys and licensed identifier lookups | Lookup accepts the `PB_KEY` from an OpenGeocode result. Other key types such as `GNAF_PID`, `UDPRN`, `UPRN` and `EIR_CODE` are unsupported. |
-| Postal certification and delivery-point validation | Verify and Bulk Verify standardize and match against your Pack. Workflows that require CASS or delivery-point validation need a certified service. |
+| Postal certification and delivery-point validation | Verify and Bulk Verify standardize and match against your pack. Workflows that require CASS or delivery-point validation need a certified service. |
 | Bulk job email | OpenGeocode validates `notifyEmails` but sends no email. Poll the job status for completion. |
 | Bulk v1 paths | Use the v2 upload and job endpoints. |

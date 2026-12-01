@@ -1,6 +1,6 @@
 // The API reference, read from the OpenAPI document the engine publishes. Its operations, tags and routes,
 // and the sidebar group that lists them. Nothing here needs the site's content, so the config reads it too.
-import openapi from "../../public/openapi.json";
+import openapi from "../data/openapi.json";
 
 export type Json = null | boolean | number | string | Json[] | { [key: string]: Json };
 /** A schema, parameter, response or any other object of the document, once its references are resolved. */

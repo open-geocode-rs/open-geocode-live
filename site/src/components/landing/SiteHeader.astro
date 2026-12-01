@@ -1,9 +1,6 @@
 ---
-import ThemeSelect from "../frame/ThemeSelect.astro";
-import { downloads } from "../frame/links";
 import Button from "../ui/Button.astro";
 import Icon, { type IconName } from "../ui/Icon.astro";
-import Link from "../ui/Link.astro";
 import Brand from "./Brand.astro";
 import Disc from "./Disc.astro";
 
@@ -17,15 +14,6 @@ const menus: { label: string; items: { label: string; href: string; icon: IconNa
       { label: "Autocomplete", href: "/docs/api/operations/autocomplete/", icon: "search" },
       { label: "Reverse geocoding", href: "/docs/api/operations/reverse/", icon: "crosshair" },
       { label: "Batch geocoding", href: "/docs/guides/batch-csv/", icon: "table" },
-    ],
-  },
-  {
-    label: "Resources",
-    items: [
-      { label: "Documentation", href: "/docs/", icon: "book" },
-      { label: "API reference", href: "/docs/api/", icon: "code" },
-      { label: "Benchmarks", href: "/docs/benchmarks/", icon: "chart" },
-      { label: "GitHub", href: REPO, icon: "github" },
     ],
   },
 ];
@@ -58,31 +46,15 @@ const menus: { label: string; items: { label: string; href: string; icon: IconNa
         </div>
       ))
     }
-    <div class="og-menu">
-      <Button variant="pill" size="lg" aria-haspopup="true">
-        Pricing
-        <span class="og-chevron"><Icon name="chevrons-up-down" size="md" /></span>
-      </Button>
-      <div class="og-menu-panel">
-        <div>
-          <div class="og-menu-items">
-            <p class="og-pricing">
-              <strong>$0.</strong> No tiers, no seats, no per-lookup fees, no sales call. It's open source. <Link href={REPO}>View it on GitHub</Link>.
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
   </nav>
   <div class="og-actions">
-    <Button variant="pill" size="lg" href={downloads.href}>{downloads.label}</Button>
+    <Button variant="pill" size="lg" href="/docs/">Docs</Button>
     <span class="og-github-compact">
       <Button variant="ghost" iconOnly icon="github" label="GitHub" href={REPO} />
     </span>
     <span class="og-github-full">
       <Button variant="pill" size="lg" icon="github" href={REPO}>GitHub</Button>
     </span>
-    <ThemeSelect />
   </div>
 </header>
 
@@ -108,7 +80,7 @@ const menus: { label: string; items: { label: string; href: string; icon: IconNa
     block-size: var(--layout-landing-nav-height);
     border-block-end: var(--border) dashed var(--color-border);
     display: flex;
-    gap: var(--space-3);
+    gap: var(--space-2);
     padding-inline: var(--space-4);
     position: relative;
     z-index: var(--z-sticky);
@@ -118,10 +90,29 @@ const menus: { label: string; items: { label: string; href: string; icon: IconNa
     display: flex;
   }
 
+  /* A phone's row holds the logo, Solutions, Docs and GitHub only with the compact logo and tighter gaps. */
+  .og-logo :global(.og-brand) {
+    block-size: var(--space-6);
+  }
+
+  .og-actions {
+    gap: var(--space-1);
+  }
+
+  @media (min-width: 40rem) {
+    .og-logo :global(.og-brand) {
+      block-size: var(--space-8);
+    }
+
+    .og-actions {
+      gap: var(--space-2);
+    }
+  }
+
   /* Each menu fills the header's height, so the pointer stays on it from the trigger down to the band. */
   .og-nav {
     align-self: stretch;
-    display: none;
+    display: flex;
     gap: var(--space-2);
   }
 
@@ -135,7 +126,6 @@ const menus: { label: string; items: { label: string; href: string; icon: IconNa
       padding-inline: var(--layout-gutter);
     }
 
-    .og-nav,
     .og-github-full {
       display: flex;
     }
@@ -205,21 +195,9 @@ const menus: { label: string; items: { label: string; href: string; icon: IconNa
     margin-inline-end: calc(var(--space-1) * -1);
   }
 
-  .og-pricing {
-    color: var(--color-foreground-muted);
-    font: var(--type-ui);
-    margin: 0;
-    padding-block: var(--space-2);
-  }
-
-  .og-pricing strong {
-    color: var(--color-foreground);
-  }
-
   .og-actions {
     align-items: center;
     display: flex;
-    gap: var(--space-2);
     margin-inline-start: auto;
   }
 

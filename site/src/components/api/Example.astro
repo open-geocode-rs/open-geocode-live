@@ -25,7 +25,7 @@ const Tag = headings[Math.min(Math.max(example.level, 1), 6) - 1];
       )
     }
   </Tag>
-  {example.code.length > 0 && <CodeBlock code={example.code} lang={example.lang} />}
+  {example.code.length > 0 && <CodeBlock code={example.code} lang={example.lang} scroll />}
 </div>
 
 <style>

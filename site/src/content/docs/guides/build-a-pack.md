@@ -1,12 +1,12 @@
 ---
-title: Build a Pack
-description: Build an OpenGeocode Pack from OpenStreetMap for one region or several, add OpenAddresses points or U.S. TIGER data, cap memory and disk use, and resume a stopped build.
+title: Build a pack
+description: Build an OpenGeocode pack from OpenStreetMap for one region or several, add OpenAddresses points or U.S. TIGER data, cap memory and disk use, and resume a stopped build.
 ---
 
-A Pack is the one file og answers from.
+A pack is the one file og answers from.
 It holds the records, their text index and their spatial index.
 
-Use `og build` to download a region's OpenStreetMap extract and build a Pack from it.
+Use `og build` to download a region's OpenStreetMap extract and build a pack from it.
 
 ```sh
 og build --region canada/ontario
@@ -19,17 +19,17 @@ To browse the catalog, run `og` with no arguments.
 
 ### Several regions
 
-To build one Pack that covers several regions and is served by one process, repeat `--region`.
+To build one pack that covers several regions and is served by one process, repeat `--region`.
 
 ```sh
 og build --region canada/ontario --region canada/quebec --name canada-east
 ```
 
-`--name` sets what the Pack is called.
+`--name` sets what the pack is called.
 It defaults to the region ids joined together.
 
 :::note
-og refuses two regions where one contains the other, such as `canada` and `canada/ontario`, because the Pack would index the same places twice.
+og refuses two regions where one contains the other, such as `canada` and `canada/ontario`, because the pack would index the same places twice.
 Build the wider one alone.
 :::
 
@@ -43,18 +43,19 @@ export OA_TOKEN=...
 og build --region canada/ontario --openaddresses
 ```
 
-og adds the OpenAddresses points for the countries the Pack covers, leaving out addresses OpenStreetMap already has.
+og adds the OpenAddresses points for the countries the pack covers, leaving out addresses OpenStreetMap already has.
 It needs an OpenAddresses API token in `OA_TOKEN`.
 
 ## Add U.S. TIGER data
 
-Add `--tiger` to include Census geography and street address ranges for the U.S. area your Pack covers. The ranges can estimate a coordinate when a house number has no mapped address point.
+Add `--tiger` to include Census geography and street address ranges for the U.S. area your pack covers.
+The ranges give an estimated coordinate for a house number that has no mapped address point.
 
 ```sh
 og build --region us/california --tiger
 ```
 
-Use `--openaddresses --tiger` to include both sources, or [download the USA Pack](/docs/guides/download-packs/) with both already included.
+Use `--openaddresses --tiger` for both sources, or [download the USA pack](/docs/guides/download-packs/), which has both.
 
 ## Memory and disk
 
@@ -93,7 +94,7 @@ Press Ctrl-C twice to quit at once.
 
 ### `--resume`
 
-Continues a stopped build of this Pack from its last checkpoint.
+Continues a stopped build of this pack from its last checkpoint.
 If there is no checkpoint, it starts over.
 
 ```sh
@@ -115,12 +116,12 @@ That is `OG_HOME` if it is set, otherwise the platform's local data directory, s
 
 ```text
 <home>/pbf/<region id>.osm.pbf    a downloaded extract
-<home>/packs/<region slug>/       a Pack
+<home>/packs/<region slug>/       a pack
 <home>/builds.jsonl               one line per finished build
 ```
 
 ## Data licensing
 
-A Pack built from OpenStreetMap is a derivative of ODbL-licensed data.
+A pack built from OpenStreetMap is a derivative of ODbL-licensed data.
 Every API response carries the attribution `© OpenStreetMap contributors, ODbL`.
 Follow the license terms of the data you build from.

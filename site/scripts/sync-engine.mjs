@@ -1,5 +1,5 @@
 // Site examples come from release Packs. Engine contract fixtures use synthetic records.
-import { copyFileSync, existsSync } from "node:fs";
+import { copyFileSync, existsSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -14,6 +14,20 @@ if (!existsSync(join(contract, "openapi.json"))) {
   process.exit(1);
 }
 
-copyFileSync(join(contract, "openapi.json"), join(site, "public", "openapi.json"));
+copyFileSync(join(contract, "openapi.json"), join(site, "src", "data", "openapi.json"));
 
-console.log(`Synced the OpenAPI contract from ${contract}`);
+// The engine's release notes, as written by its release tooling, under the docs page's own title.
+const notes = readFileSync(join(engine, "CHANGELOG.md"), "utf8").replace(/^# Changelog\s*\n/, "");
+const page = [
+  "---",
+  "title: Changelog",
+  "description: Every OpenGeocode release, newest first, with its breaking changes, features and fixes.",
+  "---",
+  "",
+  "<!-- Written by scripts/sync-engine.mjs from the engine's CHANGELOG.md. Edit the engine's release notes, not this page. -->",
+  "",
+  notes.trimStart(),
+].join("\n");
+writeFileSync(join(site, "src", "content", "docs", "changelog.md"), page);
+
+console.log(`Synced the OpenAPI contract and the changelog from ${engine}`);

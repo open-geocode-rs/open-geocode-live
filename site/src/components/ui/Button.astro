@@ -12,6 +12,8 @@ type Base = Omit<HTMLAttributes<"button">, "class" | "class:list" | "style" | "a
   /** Holds a state without a pointer, for the system page. */
   state?: (typeof buttonStates)[number];
   icon?: IconName;
+  /** Sizes the icon to match the controls beside it, where its own size would stand out. */
+  iconSize?: "sm" | "md" | "lg";
   /** Joins a split button at the inline end or lets a vertical group own the outer corners. */
   join?: "start" | "block";
 };
@@ -31,6 +33,7 @@ const {
   size = "md",
   state = "rest",
   icon,
+  iconSize: iconSizeProp,
   iconOnly = false,
   label,
   type = "button",
@@ -43,7 +46,7 @@ const {
 // No class from the caller reaches the element, not even the scope class the compiler passes, so no caller can restyle it.
 const own = (attrs: Record<string, unknown>) => Object.fromEntries(Object.entries(attrs).filter(([key]) => key !== "class"));
 // Standalone controls need more visual weight than quiet actions in a toolbar.
-const iconSize = size === "sm" ? "sm" : iconOnly && variant !== "quiet" ? "lg" : "md";
+const iconSize = iconSizeProp ?? (size === "sm" ? "sm" : iconOnly && variant !== "quiet" ? "lg" : "md");
 const Tag = href ? "a" : "button";
 ---
 

@@ -22,7 +22,7 @@ If you use `@open-geocode/client/google`, change the client configuration. Your 
 
 Look up [the Empire State Building](https://portal.311.nyc.gov/article/?kanumber=KA-01441).
 
-Serve the [USA Pack](/docs/guides/download-packs/). For TypeScript, [build the SDK from source](/docs/guides/typescript/#install-the-client).
+Serve the [USA pack](/docs/guides/download-packs/). For TypeScript, [install the client](/docs/guides/typescript/#install-the-client).
 
 <Tabs>
 <TabItem label="TypeScript">
@@ -223,7 +223,7 @@ Paths are relative to `/compat/google`.
 | Address geocoding | `GET /v4/geocode/address` | `geocode.address()` |
 | Reverse geocoding | `GET /v4/geocode/location` | `geocode.location()` |
 | Geocode by place ID | `GET /v4/geocode/places/{placeId}` | `geocode.place()` |
-| Destinations | `POST /v4/geocode/destinations` | `geocode.destinations()` returns entrances when the Pack has them. |
+| Destinations | `POST /v4/geocode/destinations` | `geocode.destinations()` returns entrances when the pack has them. |
 | Text and nearby search | `POST /v1/places:searchText`, `POST /v1/places:searchNearby` | `places.searchText()` and `places.searchNearby()`. Nearby results are ranked by distance. |
 | Autocomplete | `POST /v1/places:autocomplete` | `places.autocomplete()` |
 | Place details | `GET /v1/places/{placeId}` | `places.get()` accepts a place ID returned by OpenGeocode. |
@@ -232,7 +232,7 @@ Geocoding v4 also accepts the address and coordinates in the URL path. Use `fiel
 
 ## Follow-up requests
 
-Use the `placeId` from an OpenGeocode geocode result for Geocoding place lookup. For Places, send the autocomplete result’s `placePrediction.placeId` to Place Details.
+Use the `placeId` from an OpenGeocode geocode result for Geocoding place lookup. For Places, send the autocomplete result's `placePrediction.placeId` to Place Details.
 
 ## What OpenGeocode leaves out
 

@@ -58,6 +58,32 @@ http://:8081 {
 	@installer path /install /install.ps1
 	header @installer Content-Type "text/plain; charset=utf-8"
 
+	# The API catalog (RFC 9727) is built as a file with no extension.
+	header /.well-known/api-catalog Content-Type application/linkset+json
+
+	# An agent that asks for Markdown gets the page's Markdown copy, from the page's own URL, where one exists.
+	@markdownHome {
+		header Accept *text/markdown*
+		path /
+		file /index.md
+	}
+	rewrite @markdownHome /index.md
+	@markdownPage {
+		header Accept *text/markdown*
+		path_regexp page ^(.+?)/?$
+		not path *.md
+		file {re.page.1}.md
+	}
+	rewrite @markdownPage {re.page.1}.md
+
+	# Pages answer in HTML or Markdown by Accept, so caches keep the two apart. The Link header points agents at the
+	# API's contract, its docs, the API catalog and the site's llms.txt (RFC 8288).
+	@pages not path /_astro/* /api/*
+	header @pages {
+		+Vary Accept
+		Link "</openapi.json>; rel=\"service-desc\"; type=\"application/json\", </docs/api/>; rel=\"service-doc\", </.well-known/api-catalog>; rel=\"api-catalog\", </llms.txt>; rel=\"describedby\"; type=\"text/plain\""
+	}
+
 	handle {
 		try_files {path} {path}/index.html {path}.html
 		file_server

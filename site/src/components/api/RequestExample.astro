@@ -37,7 +37,7 @@ const languages: MenuItem[] = snippets.map(({ id, label, lang }) => ({
         <div data-snippet-picker data-pagefind-ignore>
           <Menu label="Language" current={snippets[0].id} items={languages} variant="outline" size="2xs" align="end" />
         </div>
-        <Button variant="outline" iconOnly icon="copy" label="Copy code" data-copy-request />
+        <Button variant="outline" iconOnly icon="copy" iconSize="md" label="Copy code" data-copy-request />
         <span class="request-copied" role="status" data-copy-status></span>
       </div>
     </div>
@@ -53,7 +53,7 @@ const languages: MenuItem[] = snippets.map(({ id, label, lang }) => ({
   {
     hasTryIt ? <TryMap {operation} {example} /> : response && (
       <ResponseDetails status="200 example">
-        <CodeBlock variant="numbered" code={response} lang="json" copy />
+        <CodeBlock variant="numbered" code={response} lang="json" copy scroll />
       </ResponseDetails>
     )
   }
