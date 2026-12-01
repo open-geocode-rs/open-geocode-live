@@ -20,7 +20,7 @@ const aliases: ReadonlyMap<string, keyof typeof paths> = new Map([
 
 const WINDOW_MS = 10_000;
 const REQUESTS_PER_CLIENT = 50;
-const CONCURRENT_PER_CLIENT = 2;
+const CONCURRENT_PER_CLIENT = 6;
 const MAX_CLIENTS = 10_000;
 const MAX_RESULTS = 10;
 const MAX_RESPONSE_BYTES = 512 * 1024;
@@ -50,7 +50,7 @@ async function boundedBody(response: Response) {
 
 export function demoHandler({
   upstream,
-  maxConcurrent = 4,
+  maxConcurrent = 24,
   deadlineMs = 7_000,
   now = () => performance.now(),
 }: {
@@ -117,7 +117,7 @@ export function demoHandler({
     }
     bucket.count += 1;
     if (bucket.inFlight >= CONCURRENT_PER_CLIENT) {
-      return problem(429, "Two demo lookups from this IP are already running", 1);
+      return problem(429, `This IP already has ${CONCURRENT_PER_CLIENT} active demo lookups`, 1);
     }
     if (inFlight >= maxConcurrent) return problem(503, "Demo lookup capacity is full", 1);
 
