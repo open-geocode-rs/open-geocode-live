@@ -54,7 +54,7 @@ body {
   white-space: nowrap;
 }
 
-.prose table {
+:where(.prose) table {
   border-spacing: 0;
   display: block;
   font: var(--type-ui);
@@ -62,17 +62,17 @@ body {
   overflow-x: auto;
 }
 
-.prose :is(th, td) {
+:where(.prose) :is(th, td) {
   border-block-end: var(--border) solid var(--color-border);
   padding: var(--space-2) var(--space-4);
   vertical-align: baseline;
 }
 
-.prose :is(th, td):first-child {
+:where(.prose) :is(th, td):first-child {
   padding-inline-start: 0;
 }
 
-.prose :is(th, td):last-child {
+:where(.prose) :is(th, td):last-child {
   padding-inline-end: 0;
 }
 
