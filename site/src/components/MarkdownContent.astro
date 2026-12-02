@@ -28,9 +28,14 @@ const nodes = api ? [] : proseOf(await Astro.slots.render("default"), { stackTab
 <style>
   [data-download-catalog] :global(table) {
     border-block: var(--border) solid var(--color-border);
-    display: table;
-    inline-size: 100%;
     max-inline-size: var(--container-lg);
+  }
+
+  @media (min-width: 40rem) {
+    [data-download-catalog] :global(table) {
+      display: table;
+      inline-size: 100%;
+    }
   }
 
   [data-download-catalog] :global(:is(th, td)) {
@@ -57,9 +62,14 @@ const nodes = api ? [] : proseOf(await Astro.slots.render("default"), { stackTab
     font: var(--type-ui-strong);
   }
 
-  [data-download-catalog] :global(:is(th, td):nth-child(3)),
-  [data-download-catalog] :global(a[download]) {
+  [data-download-catalog] :global(:is(th, td):nth-child(3)) {
     white-space: nowrap;
+  }
+
+  @media (min-width: 50rem) {
+    [data-download-catalog] :global(a[download]) {
+      white-space: nowrap;
+    }
   }
 
   [data-download-catalog] :global(a[download]) {
