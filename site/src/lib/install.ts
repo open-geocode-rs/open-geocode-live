@@ -1,6 +1,6 @@
 import type { ExamplePanel } from "../components/prose/CodeTabs.astro";
 
-export const releaseLabel = "v1.0.0";
+export const releaseLabel = "v1.1.1";
 const releases = "https://github.com/open-geocode-rs/open-geocode/releases";
 export const releaseUrl = `${releases}/tag/${releaseLabel}`;
 
