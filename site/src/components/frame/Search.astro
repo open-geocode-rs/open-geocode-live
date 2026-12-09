@@ -495,13 +495,17 @@ const strings = {
   }
 
   @media (min-width: 50rem) {
-    /* A grid cell stretches the button to the column's width. */
-    .search-wide {
-      display: grid;
-      inline-size: var(--container-sm);
+    @container (min-width: 12rem) {
+      .search-wide {
+        display: grid;
+        inline-size: var(--container-xs);
+      }
+
+      .search-narrow {
+        display: none;
+      }
     }
 
-    .search-narrow,
     .search-cancel {
       display: none;
     }

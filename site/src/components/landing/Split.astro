@@ -1,32 +1,36 @@
 ---
-// A framed box split in two, the section's copy on the left and its own content on the right, stacked on narrow
-// screens. One placement for every split section, so eyebrows and headings line up section to section.
+// A framed box with an optional aside that stacks under the copy on narrow screens.
 import Corners from "./Corners.astro";
 
 interface Props {
   /** The heading's id, which names the section. */
   id: string;
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
 }
 
 const { id, eyebrow, title } = Astro.props;
+const hasAside = Astro.slots.has("aside");
 ---
 
 <section class="split" aria-labelledby={id}>
-  <div class="split-box">
+  <div class="split-box" data-has-aside={hasAside ? "" : undefined}>
     <Corners />
     <div class="split-copy">
-      <div class="split-top">
-        <p class="split-eyebrow">{eyebrow}</p>
-        <slot name="top" />
-      </div>
+      {(eyebrow || Astro.slots.has("top")) && (
+        <div class="split-top">
+          {eyebrow && <p class="split-eyebrow">{eyebrow}</p>}
+          <slot name="top" />
+        </div>
+      )}
       <h2 class="split-title" id={id}>{title}</h2>
       <slot />
     </div>
-    <div class="split-aside">
-      <slot name="aside" />
-    </div>
+    {hasAside && (
+      <div class="split-aside">
+        <slot name="aside" />
+      </div>
+    )}
   </div>
 </section>
 
@@ -86,7 +90,7 @@ const { id, eyebrow, title } = Astro.props;
   }
 
   @media (min-width: 72rem) {
-    .split-box {
+    .split-box[data-has-aside] {
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     }
 

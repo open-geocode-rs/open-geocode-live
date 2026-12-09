@@ -41,11 +41,11 @@ Both endpoints return an empty body.
 To deploy og, copy the binary and the pack.
 There is no database to provision or migrate.
 
-The pack is memory-mapped, not loaded, so the server starts quickly and the operating system's page cache holds the parts that get used.
-Because start-up is cheap, og runs on scale-to-zero platforms such as Cloud Run or Fly Machines, and costs next to nothing between batches.
+The server memory-maps the pack at startup. The operating system loads its pages as the server reads them.
+The server can start on demand on platforms such as Cloud Run or Fly Machines.
 
 To update, build a new pack, swap the file and restart.
-On `SIGTERM` og finishes the requests in flight before it exits, so a rolling restart drops nothing.
+On `SIGTERM`, og gives in-flight requests time to finish and closes any that are still open when the shutdown timeout expires.
 
 ## Docker
 
@@ -54,6 +54,27 @@ Mount a pack at `/packs/pack`.
 
 ```sh
 docker run -p 8080:8080 -v ~/.local/share/open-geocode/packs/canada-ontario:/packs/pack:ro ghcr.io/open-geocode-rs/open-geocode
+```
+
+The image's health check runs `open-geocode health`, which asks `/readyz`.
+Kubernetes can probe `/readyz` directly.
+
+CSV job results from `/jobs` go under `/tmp` in the container.
+Mount a volume there to keep them across restarts.
+With `--read-only`, mount a tmpfs at `/tmp`.
+
+### Build a pack with Docker
+
+The image uses `open-geocode` as its entrypoint, so it can also build a pack from a local `.osm.pbf` file.
+Mount a writable output directory. On Linux, run as your own user so the container can write to it.
+
+```sh
+mkdir -p packs
+docker run --rm --user "$(id -u):$(id -g)" \
+  -v "$PWD/monaco.osm.pbf:/data/monaco.osm.pbf:ro" \
+  -v "$PWD/packs:/packs" \
+  ghcr.io/open-geocode-rs/open-geocode \
+  pack build --input /data/monaco.osm.pbf --pack /packs/monaco
 ```
 
 :::tip[Performance]

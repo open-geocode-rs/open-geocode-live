@@ -21,11 +21,15 @@ og build --region canada/ontario
 og serve canada-ontario
 \`\`\`
 
-The [Quickstart](/docs/quickstart.md) builds a pack for Ontario and sends your first query. The [API reference](/docs/api/) lists every endpoint, and the OpenAPI document is at [/openapi.json](/openapi.json).
+[Get started](/docs/quickstart.md) by building a pack for Ontario and sending your first query. The [API reference](/docs/api/) lists every endpoint, and the OpenAPI document is at [/openapi.json](/openapi.json).
 
 ## Vendor compatibility
 
 Use the Google, Mapbox, HERE, or Precisely adapter in the TypeScript SDK to call your OpenGeocode server. Supported endpoints return the vendor's response format using data from your own pack. See [Compatibility](/docs/compatibility.md) and the [TypeScript client](/docs/guides/typescript.md).
+
+## Build agents that understand location
+
+Use the [documentation index](/llms.txt) and [API contract](/openapi.json) to add geocoding to your project with OpenGeocode.
 
 ## Benchmarks
 
@@ -35,7 +39,7 @@ Accuracy on the MESSY STREETS benchmark of real web addresses, and throughput, l
 
 ### How do I use OpenGeocode?
 
-Build a pack with \`og build\`, then \`og serve\` it. See the [Quickstart](/docs/quickstart.md).
+Build a pack with \`og build\`, then \`og serve\` it. See [Get started](/docs/quickstart.md).
 
 ### What hardware do I need to host it?
 
@@ -47,7 +51,7 @@ Nothing. No API key, quota or per-lookup fee; you only pay for your machine.
 
 ### Does it work offline?
 
-Yes. It only needs a connection to download data when building a pack.
+Yes. Once you have a pack on disk, og can serve it without an internet connection.
 
 ### Can I geocode a whole CSV?
 

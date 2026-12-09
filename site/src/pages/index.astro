@@ -40,12 +40,12 @@ const features: { title: string; text: string; icon: IconName }[] = [
   },
   {
     title: "Fast",
-    text: "On 16\u00a0vCPUs and 64\u00a0GiB, og reached 0.72\u00a0ms median forward latency and 14,087 forward requests per second on the Netherlands benchmark.",
+    text: "On 16\u00a0cores, a USA and Canada pack answers 18,000 reverse, 1,680 autocomplete or 846 forward lookups a\u00a0second.",
     icon: "zap",
   },
   {
     title: "Lightweight",
-    text: "One binary, one file, no database. The whole Netherlands fits in 337\u00a0MB.",
+    text: "og is a single binary that serves from a single file, with no database to run. A pack for the whole Netherlands is 337\u00a0MB.",
     icon: "file",
   },
 ];
@@ -84,8 +84,8 @@ const description =
     </section>
     <section class="og-features" aria-labelledby="og-features-title">
       <div class="og-features-head">
-        <h2 id="og-features-title">640 million addresses in a single file.</h2>
-        <p>Forward, reverse and batch geocoding built from OpenStreetMap and OpenAddresses, served from your own hardware.</p>
+        <h2 id="og-features-title">715 million records in a single file.</h2>
+        <p>Forward, reverse, autocomplete and batch geocoding from open data, on your own hardware.</p>
       </div>
       <div class="og-features-box">
         <Corners />
@@ -100,12 +100,12 @@ const description =
         </ul>
       </div>
     </section>
+    <AgentTools />
     <Benchmarks />
     <Walkthrough />
     <Compatibility />
     <Compare />
     <Faq />
-    <AgentTools />
   </main>
   <script>
     const copy = document.querySelector<HTMLElement>(".og-copy")!;

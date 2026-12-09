@@ -5,9 +5,9 @@ import Search from "./Search.astro";
 import ThemeSelect from "./ThemeSelect.astro";
 import { downloads, repository } from "./links";
 
-const id = Astro.locals.starlightRoute.id;
+const { id, hasSidebar } = Astro.locals.starlightRoute;
 
-// Sections are matched by id prefix; Docs takes whatever no other section claims.
+// Sections are matched by id prefix.
 const sections = [
   { label: "Guides", href: "/docs/guides/build-a-pack/", match: "docs/guides/" },
   { label: "API", href: "/docs/api/", match: "docs/api" },
@@ -16,14 +16,16 @@ const sections = [
 const downloadPage = `/${id}/` === downloads.href;
 const claimed = sections.find((s) => id.startsWith(s.match));
 const links = [
-  { label: "Docs", href: "/docs/", current: !claimed && !downloadPage },
   ...sections.map((s) => ({ label: s.label, href: s.href, current: s === claimed && !downloadPage })),
   { ...downloads, current: downloadPage },
 ];
 ---
 
-<div class="header">
-  <SiteTitle />
+<div class="header" data-has-sidebar={hasSidebar ? "" : undefined}>
+  <div class="header-brand">
+    <SiteTitle />
+    <a class="header-badge" href="/docs/" aria-current={id === "docs" ? "page" : undefined}>Docs</a>
+  </div>
   <nav class="header-nav" aria-label="Sections">
     {
       links.map((l) => (
@@ -50,21 +52,46 @@ const links = [
     align-items: center;
     block-size: 100%;
     display: flex;
-    gap: var(--space-4);
+    gap: var(--space-2);
+  }
+
+  .header-brand {
+    align-items: center;
+    display: flex;
+    flex-shrink: 0;
+    gap: var(--space-3);
+  }
+
+  .header-badge {
+    align-items: center;
+    block-size: var(--space-4);
+    border: var(--border) solid var(--color-border-control);
+    border-radius: var(--radius-sm);
+    color: var(--color-foreground-secondary);
+    display: inline-flex;
+    font: var(--type-label-sm);
+    letter-spacing: var(--tracking-caps);
+    padding-inline: var(--space-1);
+    text-decoration: none;
+    text-transform: uppercase;
   }
 
   .header-nav {
     display: none;
     gap: var(--space-0-5);
-    margin-inline-start: var(--space-6);
   }
 
   .header-link {
     border-radius: var(--radius-lg);
     color: var(--color-foreground-secondary);
     font: var(--type-ui-strong);
-    padding: var(--space-1-5) calc(var(--space-2) + var(--space-0-5));
+    padding: var(--space-1-5) var(--space-1-5);
     text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .header-download {
+    padding-inline: var(--space-0-5);
   }
 
   .header-link[aria-current="page"] {
@@ -72,18 +99,21 @@ const links = [
   }
 
   @media (hover: hover) and (pointer: fine) {
+    .header-badge:hover,
     .header-link:hover {
       background-color: var(--color-control);
       color: var(--color-foreground);
     }
   }
 
+  .header-badge:focus-visible,
   .header-link:focus-visible {
     outline: var(--border-strong) solid var(--color-focus);
     outline-offset: var(--space-0-5);
   }
 
   .header-search {
+    container-type: inline-size;
     display: flex;
     flex: 1;
     justify-content: flex-end;
@@ -95,10 +125,15 @@ const links = [
     align-items: center;
     display: none;
     gap: var(--space-2);
-    margin-inline-start: calc(var(--space-2) * -1);
+    margin-inline-start: calc(var(--space-1) * -1);
   }
 
   @media (min-width: 50rem) {
+    .header[data-has-sidebar] .header-brand {
+      border-inline-end: var(--border) solid var(--color-border);
+      inline-size: calc(var(--layout-sidebar-width) - var(--space-6));
+    }
+
     .header-download {
       display: none;
     }
@@ -106,6 +141,16 @@ const links = [
     .header-nav,
     .header-actions {
       display: flex;
+    }
+  }
+
+  @media (min-width: 72rem) {
+    .header {
+      gap: var(--space-4);
+    }
+
+    .header-link {
+      padding-inline: calc(var(--space-2) + var(--space-0-5));
     }
   }
 </style>
