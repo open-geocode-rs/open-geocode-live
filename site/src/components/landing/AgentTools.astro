@@ -1,4 +1,62 @@
+---
+import claude from "../../assets/agents/claude.svg";
+import codexLight from "../../assets/agents/codex-light.svg";
+import codexDark from "../../assets/agents/codex-dark.svg";
+import cursorLight from "../../assets/agents/cursor-light.svg";
+import cursorDark from "../../assets/agents/cursor-dark.svg";
+import openCodeLight from "../../assets/agents/opencode-light.svg";
+import openCodeDark from "../../assets/agents/opencode-dark.svg";
+import Button from "../ui/Button.astro";
+import Split from "./Split.astro";
+
+// Claude and Codex marks are from Cloudflare's agent icon assets. Cursor and OpenCode are from their brand kits.
+const agents = [
+  { name: "Claude", light: claude },
+  { name: "Codex", light: codexLight, dark: codexDark },
+  { name: "Cursor", light: cursorLight, dark: cursorDark },
+  { name: "OpenCode", light: openCodeLight, dark: openCodeDark },
+];
+
+const prompt = `Help me add geocoding to this project with OpenGeocode, a self-hosted geocoder.
+
+Read the OpenGeocode documentation index at https://opengeocode.com/llms.txt and the API contract at https://opengeocode.com/openapi.json. Review the project and use its existing conventions. Ask which geocoding workflow and region I need if either is unclear.
+
+Use the OpenGeocode server already configured for this project, or follow https://opengeocode.com/docs/quickstart/ to set up og and serve a pack. Verify the integration with a public landmark and show me how to run it locally.`;
+---
+
+<Split id="og-agent-title" title="Build agents that understand location">
+  <p>Paste the prompt into your coding agent to add OpenGeocode to your project.</p>
+  <div class="agent-actions" data-agent-actions>
+    <Button variant="pill" size="lg" data-agent-copy aria-describedby="og-agent-choices">
+      <span class="agent-logos" aria-hidden="true">
+        {agents.map(({ light, dark }) => (
+          <img src={light.src} data-logo-light={dark && light.src} data-logo-dark={dark?.src} alt="" width={20} height={20} />
+        ))}
+      </span>
+      Copy prompt
+    </Button>
+    <span class="sr-only" id="og-agent-choices">For {agents.map(({ name }) => name).join(", ")}</span>
+    <span class="agent-status" role="status" data-agent-status></span>
+    <template data-agent-prompt>{prompt}</template>
+  </div>
+</Split>
+
 <script>
+  import { copyText } from "../../lib/clipboard";
+  import { after } from "../../lib/motion";
+
+  const actions = document.querySelector<HTMLElement>("[data-agent-actions]")!;
+  const copy = actions.querySelector<HTMLButtonElement>("[data-agent-copy]")!;
+  const source = actions.querySelector<HTMLTemplateElement>("[data-agent-prompt]")!;
+  const status = actions.querySelector<HTMLElement>("[data-agent-status]")!;
+  let cancelFeedback = () => {};
+  copy.addEventListener("click", async () => {
+    const copied = await copyText(source.content.textContent ?? "", actions);
+    cancelFeedback();
+    status.textContent = copied ? "Copied!" : "Couldn’t copy the prompt.";
+    cancelFeedback = after("--duration-feedback", () => { status.textContent = ""; });
+  });
+
   // WebMCP: lets an agent in the visitor's browser geocode through the page, as its own address search does. It calls
   // the same rate-limited demo lookups, so it opens nothing a plain request could not reach.
   type Tool = {
@@ -60,3 +118,32 @@
     });
   }
 </script>
+
+<style>
+  .agent-actions,
+  .agent-logos {
+    align-items: center;
+    display: flex;
+  }
+
+  .agent-actions {
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .agent-logos {
+    gap: var(--space-0-5);
+  }
+
+  .agent-logos img {
+    block-size: var(--icon-lg);
+    inline-size: var(--icon-lg);
+    object-fit: contain;
+  }
+
+  .agent-status {
+    color: var(--color-foreground-secondary);
+    font: var(--type-ui);
+  }
+
+</style>

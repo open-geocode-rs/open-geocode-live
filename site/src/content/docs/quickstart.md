@@ -1,10 +1,10 @@
 ---
-title: Quickstart
+title: Get started
 description: Install OpenGeocode, build a pack for Ontario in about a minute, serve it, and send your first forward and reverse geocoding queries.
 ---
 
-Build a pack for Ontario, Canada, serve it, and send it your first forward and reverse queries.
-Any other region in the catalog works the same way.
+Build and serve a pack for Ontario, Canada. Use it to look up an address, a place name, and a pair of coordinates.
+To use another region, choose its ID from the catalog.
 
 ## 1. Install og
 
@@ -25,8 +25,8 @@ og --version
 
 ## 2. Build a pack
 
-Build a pack for Ontario with `og build`.
-To skip the build, [download the USA pack](/docs/guides/download-packs/) and serve it as that page shows.
+To use a prebuilt pack, [download and serve the USA pack](/docs/guides/download-packs/).
+The queries below use the Ontario pack.
 
 ```sh
 og build --region canada/ontario
@@ -51,8 +51,6 @@ og serve canada-ontario
 Serving <og home>/packs/canada-ontario at http://127.0.0.1:8080
 ```
 
-The API is now listening on `http://127.0.0.1:8080`.
-
 ## 4. Query it
 
 Forward geocode a free-form address with `/geocode`.
@@ -68,15 +66,14 @@ curl 'http://127.0.0.1:8080/places?q=CN+Tower'
 ```
 
 Reverse geocode a point with `/reverse`.
-Longitude comes first, as in GeoJSON.
 
 ```sh
 curl 'http://127.0.0.1:8080/reverse?lon=-79.38&lat=43.65'
 ```
 
-Each returns a GeoJSON `FeatureCollection`, so the result drops straight into a map library.
-Each feature carries the matched address, its coordinates, an accuracy tier and a score.
-See [Responses](/docs/responses/) for every field.
+All three endpoints return GeoJSON `FeatureCollection` objects with coordinates in `[longitude, latitude]` order.
+Forward and place lookups include a ranking score. A reverse lookup includes the distance in metres to the nearest address, street or place.
+See [Responses](/docs/responses/) for the fields.
 
 ## Use the interactive interface
 
@@ -87,11 +84,11 @@ Run `og` with no arguments.
 og
 ```
 
-Pick a region from the catalog, build it, search it and geocode CSV files, without remembering a flag.
+Pick a region from the catalog to build a pack. You can also search a pack or geocode a CSV file from the interface.
 
 ## Next steps
 
-- [Build a pack](/docs/guides/build-a-pack/) covers several regions in one pack, OpenAddresses and memory limits.
+- [Build a pack](/docs/guides/build-a-pack/) covers multiple regions, optional data sources, and memory limits.
 - [Serve the API](/docs/guides/serve/) covers the bind address, health checks and deploying.
 - [Batch geocode a CSV](/docs/guides/batch-csv/) geocodes a whole file of addresses offline.
 - The [API reference](/docs/api/) lists every endpoint and parameter.

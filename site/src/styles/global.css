@@ -214,6 +214,6 @@ body {
 :root[data-has-sidebar] *,
 .codeblock-pre,
 .tabs-list {
-  scrollbar-color: var(--color-foreground-muted) transparent;
+  scrollbar-color: var(--color-border-strong) transparent;
   scrollbar-width: thin;
 }

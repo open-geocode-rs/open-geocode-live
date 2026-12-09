@@ -107,7 +107,8 @@
   /* Press scale. */
   --scale-press: 0.97;
 
-  /* Raw font size. Nothing below 12px exists. */
+  /* Raw font sizes. */
+  --p-font-size-11: 0.6875rem;
   --p-font-size-12: 0.75rem;
   --p-font-size-13: 0.8125rem;
   --p-font-size-14: 0.875rem;

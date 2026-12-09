@@ -1,5 +1,5 @@
 ---
-title: Download packs
+title: Downloads
 description: Download the USA geocoding pack or the world places index for offline lookups.
 tableOfContents: false
 editUrl: false
@@ -7,7 +7,7 @@ prev: false
 next: false
 ---
 
-Download a geocoding pack or the index used by the map demo.
+Download the USA pack to serve the geocoding API, or the world places index to look up places from coordinates.
 
 | Dataset | Updated | Size | Download |
 | --- | --- | ---: | --- |
@@ -15,10 +15,12 @@ Download a geocoding pack or the index used by the map demo.
 | **World places index** <span data-pack-contents="world-places-index-contents" aria-label="World places index contents"><strong>8,163,235 records</strong>, including <strong>3,450,000 points of interest</strong>.</span> | <time datetime="2026-12-01">Dec 1, 2026</time> | 83.48 MB | <a href="https://downloads.opengeocode.com/indexes/2026-12-01-c75a0585dda4/world-places.mmap" download="world-places.mmap">world-places.mmap</a> |
 | **Planet pack** | | ~30 GB | Not published |
 
-The **world places index** (`OGPLAC12`) powers the [map demo](https://maps.opengeocode.com/) and looks up places from coordinates offline with its JavaScript decoder. The **planet pack** is the full worldwide geocoding dataset for `og serve`.
+The **world places index** (`OGPLAC12`) powers the [map demo](https://maps.opengeocode.com/). Use the JavaScript decoder below to query it offline.
+The **planet pack** covers the whole world and runs with `og serve`.
 
-The USA pack uses schema 12.
-Install a version of OpenGeocode that reads it with the [Quickstart](/docs/quickstart/#1-install-og).
+The USA pack uses schema 12, which og 1.1 reads.
+Until a schema 13 USA pack is published, serve it with [og 1.1.1](/docs/installation/#install-a-specific-version).
+See [Pack compatibility](/docs/pack-compatibility/) for which og versions read which packs.
 The [download index](https://downloads.opengeocode.com/) has checksums, data attribution, and an offline lookup example.
 
 ## Use the world places index offline

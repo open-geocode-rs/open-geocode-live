@@ -125,7 +125,7 @@ export default defineConfig({
             "docs/compatibility/precisely",
           ],
         },
-        { label: "Reference", items: ["docs/responses", "docs/benchmarks", "docs/changelog"] },
+        { label: "Reference", items: ["docs/responses", "docs/pack-compatibility", "docs/benchmarks", "docs/changelog"] },
         // The API reference pages are our own, made from the OpenAPI document in src/data/.
         apiSidebarGroup("API reference"),
       ],

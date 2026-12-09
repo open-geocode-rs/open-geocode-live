@@ -34,6 +34,7 @@ const labels: Record<string, string> = {
   region: "State or region",
   postcode: "Postal code",
   country: "Country codes",
+  lang: "Languages",
 };
 const hints: Record<string, string> = {
   ids: "Clear Place name first. Paste one or more IDs from a previous response, separated by commas.",
@@ -75,7 +76,7 @@ const optional = fields.filter((field) => !primary.includes(field));
   <div data-example-fixed>
     <form class="try-form" action={action} aria-label="Try it">
       <div class="try-body">
-          <div class="try-fields" data-place-fields={placeSearch ? "" : undefined} data-live-fields={autocomplete ? "" : undefined}>
+          <div class="try-fields" data-place-fields={placeSearch ? "" : undefined}>
             {primary.map((field) => <TryField {...field} />)}
           </div>
           {optional.length > 0 && (
@@ -385,6 +386,7 @@ const optional = fields.filter((field) => !primary.includes(field));
   }
 
   .try-fields {
+    align-items: start;
     display: grid;
     gap: var(--space-3);
     grid-template-columns: [start] minmax(0, 1fr) minmax(0, 1fr) [end];
@@ -395,12 +397,9 @@ const optional = fields.filter((field) => !primary.includes(field));
     grid-template-columns: [start] minmax(0, 2fr) minmax(0, 1fr) [end];
   }
 
-  .try-fields[data-live-fields] {
-    align-items: start;
-  }
-
   .try-options {
     border-block-start: var(--border) solid var(--color-border);
+    container-type: inline-size;
     interpolate-size: allow-keywords;
     margin-block-start: var(--space-3);
     padding-block-start: var(--space-2);
@@ -446,11 +445,21 @@ const optional = fields.filter((field) => !primary.includes(field));
 
   .try-options > .try-fields {
     margin-block-start: var(--space-3);
+    padding-block-end: var(--space-1);
+  }
+
+  @container (width < 24rem) {
+    .try-options > .try-fields {
+      grid-template-columns: [start] minmax(0, 1fr) [end];
+    }
   }
 
   .try-options::details-content {
     block-size: 0;
+    /* Leave room for input focus outlines inside the animated disclosure. */
+    margin-inline: calc(var(--space-1) * -1);
     overflow: hidden;
+    padding-inline: var(--space-1);
   }
 
   .try-options[open]::details-content {

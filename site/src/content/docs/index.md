@@ -3,20 +3,23 @@ title: What is OpenGeocode?
 description: OpenGeocode (open-geocode, or og) is a free, open-source, self-hosted address geocoder in pure Rust. It answers forward, autocomplete, reverse and batch queries from one file built from open data.
 ---
 
-OpenGeocode (open-geocode, or og for short) is a fast, lightweight geocoding engine written in pure Rust, built to be easy to self-host.
+OpenGeocode (open-geocode, or og) is a self-hosted geocoding engine written in Rust.
 
-It answers forward, autocomplete, reverse and batch queries from one memory-mapped file, a **pack**, which holds a region's records together with their text and spatial indexes.
+It answers forward, autocomplete, reverse and batch queries from one memory-mapped file called a **pack**.
+A pack holds the records and the indexes og uses to search them.
 
-A pack is built from [OpenStreetMap](https://www.openstreetmap.org/), with [OpenAddresses](https://openaddresses.io/) added for more address points, and covers anything from a city to the whole planet.
-Build one with `og build` or [download a ready-made one](/docs/guides/download-packs/), then serve it with `og serve`.
+og builds packs from [OpenStreetMap](https://www.openstreetmap.org/) and [OpenAddresses](/docs/guides/build-a-pack/#add-openaddresses), the address points governments publish, for areas from a city to the whole planet.
+Build a pack with `og build` or [download the USA pack](/docs/guides/download-packs/), then serve it with `og serve`.
 
 ```sh
-og build --region canada/ontario   # build a pack from OpenStreetMap
-og serve canada-ontario            # serve its HTTP API on port 8080
-og                                 # or do both from the interactive interface
+export OA_TOKEN=...                                # your OpenAddresses API token
+og build --region canada/ontario --openaddresses   # OpenStreetMap plus OpenAddresses
+og serve canada-ontario                            # serve its HTTP API on port 8080
+og                                                 # or do both from the interactive interface
 ```
 
-There is no PostgreSQL or Elasticsearch to keep running, and an update is a new file swapped in.
+The server reads directly from the pack.
+To update the data, replace the pack and restart the server.
 
 ## What's inside
 
@@ -29,21 +32,15 @@ There is no PostgreSQL or Elasticsearch to keep running, and an update is a new 
 - og also answers supported Google, Mapbox, HERE and Precisely requests from your pack. See [Compatibility](/docs/compatibility/).
 - Run `og` to pick a region, build it, search it and geocode CSV files from the terminal.
 
-New to og?
-The [Quickstart](/docs/quickstart/) builds a pack for Ontario and sends your first query in a few minutes.
+[Get started](/docs/quickstart/) with an Ontario pack and your first query.
 
 ## What is geocoding?
 
 Geocoding turns an address written as text, such as `10 King Street, Toronto`, into coordinates on a map.
 Reverse geocoding goes the other way, from a point, such as one from a phone's GPS, to the address at that spot.
 
-A geocoder needs data that says where every address is, and a search engine that finds the right one from messy input.
-Commercial geocoding APIs own both, and charge per lookup.
-Other open-source geocoders use open data, but need a database or search cluster to run.
-
-og builds from OpenStreetMap, and can add OpenAddresses for more address points and U.S. TIGER data for address ranges and Census geography.
-The [USA pack](/docs/guides/download-packs/) includes all three.
-[Benchmarks](/docs/benchmarks/) compares og with both kinds of geocoder.
+Optional sources include OpenAddresses, U.S. TIGER, Overture Maps Places, and Japan chiban (地番).
+See [Build a pack](/docs/guides/build-a-pack/) for what each source adds and how to include it.
 
 ## Design goals
 
@@ -56,11 +53,11 @@ The [USA pack](/docs/guides/download-packs/) includes all three.
 - **Fast builds.** Ontario's 2 million addresses build in about a minute on a 24-core machine.
   The whole planet builds in under 3 hours on a 32 GB desktop.
 - **Accuracy.** [MESSY STREETS](https://arxiv.org/abs/2609.01612) is a benchmark of real addresses copied verbatim from the web.
-  og answers all of them, 94.4% with a full answer rather than a fallback area, and its first answer lands within about 20 km of the target 93.9% of the time.
+  og returned a full answer for 94.4% of queries and a fallback area for the rest. Its first answer was in the same four-character geohash cell as the target for 93.9% of queries. See [Benchmarks](/docs/benchmarks/) for the test setup.
 - **Privacy.** og runs on your own hardware.
   No address leaves your network, and there is no per-lookup fee.
-- **Scale to zero.** The pack is memory-mapped, not loaded, so a server starts quickly.
-  og runs on platforms such as Cloud Run or Fly Machines and costs next to nothing between batches.
+- **Scale to zero.** The server memory-maps the pack at startup and reads its pages as needed.
+  See [Serve the API](/docs/guides/serve/#deploying) for deployment options.
 
 ## How it works
 
