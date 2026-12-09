@@ -38,13 +38,13 @@ const columns = [
 <footer class="og-footer">
   <div class="og-footer-card">
     <div class="og-footer-dots">
-      <HalftoneField />
+      <HalftoneField scatter />
     </div>
     <div class="og-footer-inner">
       <div class="og-footer-brand">
         <Brand alt="OpenGeocode" compact />
         <p>Self-hosted address geocoding in pure Rust, served from one file.</p>
-        <a class="og-footer-icon" href={REPO} aria-label="OpenGeocode on GitHub"><Icon name="github" size="md" /></a>
+        <a class="og-footer-icon" href={REPO} aria-label="OpenGeocode on GitHub"><Icon name="github" size="lg" /></a>
       </div>
       {columns.map((c) => (
         <nav class="og-footer-col" aria-label={c.title}>
@@ -56,7 +56,7 @@ const columns = [
       ))}
     </div>
     <p class="og-footer-legal">
-      © 2026 OpenGeocode contributors · Map data © OpenStreetMap contributors, ODbL
+      © 2026 OpenGeocode contributors · <a href={`${REPO}/blob/main/LICENSE`}>Apache License 2.0</a>
     </p>
   </div>
 </footer>
@@ -147,6 +147,10 @@ const columns = [
     .og-footer-col a:hover {
       color: var(--color-foreground);
     }
+  }
+
+  .og-footer-legal a {
+    color: inherit;
   }
 
   .og-footer-legal {
