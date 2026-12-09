@@ -19,6 +19,7 @@ The **world places index** (`OGPLAC12`) powers the [map demo](https://maps.openg
 The **planet pack** covers the whole world and runs with `og serve`.
 
 The USA pack uses schema 12, which og 1.1 reads.
+Until a schema 13 USA pack is published, serve it with [og 1.1.1](/docs/installation/#install-a-specific-version).
 See [Pack compatibility](/docs/pack-compatibility/) for which og versions read which packs.
 The [download index](https://downloads.opengeocode.com/) has checksums, data attribution, and an offline lookup example.
 

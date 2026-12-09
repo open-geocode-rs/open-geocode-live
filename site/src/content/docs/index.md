@@ -12,6 +12,7 @@ og builds packs from [OpenStreetMap](https://www.openstreetmap.org/) and [OpenAd
 Build a pack with `og build` or [download the USA pack](/docs/guides/download-packs/), then serve it with `og serve`.
 
 ```sh
+export OA_TOKEN=...                                # your OpenAddresses API token
 og build --region canada/ontario --openaddresses   # OpenStreetMap plus OpenAddresses
 og serve canada-ontario                            # serve its HTTP API on port 8080
 og                                                 # or do both from the interactive interface

@@ -72,7 +72,7 @@ curl 'http://127.0.0.1:8080/reverse?lon=-79.38&lat=43.65'
 ```
 
 All three endpoints return GeoJSON `FeatureCollection` objects with coordinates in `[longitude, latitude]` order.
-Forward and place lookups include a ranking score. The reverse lookup includes distance in metres.
+Forward and place lookups include a ranking score. A reverse lookup includes the distance in metres to the nearest address, street or place.
 See [Responses](/docs/responses/) for the fields.
 
 ## Use the interactive interface

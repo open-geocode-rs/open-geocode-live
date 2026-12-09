@@ -153,7 +153,7 @@ The first build downloads the snapshot's index and only the data blocks its regi
 A Monaco build downloads about 6.7 MB.
 
 Later builds reuse both caches and make no network requests for them.
-To build without a network connection, copy these files into the pack directory first.
+To build without a network connection, copy these files into the pack directory, then build from a local extract with `open-geocode pack build --input <file>.osm.pbf`.
 
 ```text
 <pack>/typed-queries/typed-queries-2026-11.tsv.zst
