@@ -1,4 +1,13 @@
-<og-halftone class="og-halftone" aria-hidden="true">
+---
+interface Props {
+  /** Dot the whole box in random patches instead of one mound, so fields side by side do not repeat. */
+  scatter?: boolean;
+}
+
+const { scatter } = Astro.props;
+---
+
+<og-halftone class="og-halftone" aria-hidden="true" data-scatter={scatter ? "" : undefined}>
   <canvas></canvas>
 </og-halftone>
 
@@ -20,9 +29,24 @@
     const n = Math.sin(x * 12.9898 + y * 78.233) * 43758.5453;
     return n - Math.floor(n);
   };
+  // Smooth noise from the same hash, for soft patches of larger and smaller dots instead of one mound.
+  const smooth = (t: number) => t * t * (3 - 2 * t);
+  const noise = (x: number, y: number) => {
+    const ix = Math.floor(x);
+    const iy = Math.floor(y);
+    const fx = smooth(x - ix);
+    const fy = smooth(y - iy);
+    const top = hash(ix, iy) + (hash(ix + 1, iy) - hash(ix, iy)) * fx;
+    const bottom = hash(ix, iy + 1) + (hash(ix + 1, iy + 1) - hash(ix, iy + 1)) * fx;
+    return top + (bottom - top) * fy;
+  };
+
   class HalftoneField extends HTMLElement {
     connectedCallback() {
       const canvas = this.querySelector("canvas")!;
+      // Picked once, so a resize redraws the same field.
+      const scatter = this.dataset.scatter !== undefined;
+      const seed = scatter ? Math.random() * 1000 : 0;
       const draw = () => {
         const { width, height } = this.getBoundingClientRect();
         const dpr = Math.min(2, devicePixelRatio || 1);
@@ -36,9 +60,12 @@
         const ry = height * RY;
         for (let y = STEP / 2; y < height; y += STEP) {
           for (let x = STEP / 2; x < width; x += STEP) {
-            const d = Math.hypot((x - cx) / rx, (y - height) / ry);
-            const v = 1 - d;
-            if (v <= 0 || hash(x, y) > 0.15 + 1.4 * v) continue;
+            // Scattered: the whole box is dotted, denser toward the bottom, in patches. Otherwise one mound from
+            // the middle of the bottom edge.
+            const v = scatter
+              ? (0.3 + 0.7 * (y / height)) * (0.35 + 0.65 * noise(x / 48 + seed, y / 30 + seed))
+              : 1 - Math.hypot((x - cx) / rx, (y - height) / ry);
+            if (v <= 0 || hash(x + seed, y + seed) > 0.15 + 1.4 * v) continue;
             const r = Math.max(0.45, MAX_RADIUS * Math.pow(v, 1.4));
             ctx.globalAlpha = 0.03 + 0.22 * Math.pow(v, 1.2);
             ctx.beginPath();

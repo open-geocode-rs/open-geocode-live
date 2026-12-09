@@ -1,6 +1,7 @@
 ---
 // A framed box with an optional aside that stacks under the copy on narrow screens.
 import Corners from "./Corners.astro";
+import HalftoneField from "./HalftoneField.astro";
 
 interface Props {
   /** The heading's id, which names the section. */
@@ -25,6 +26,9 @@ const hasAside = Astro.slots.has("aside");
       )}
       <h2 class="split-title" id={id}>{title}</h2>
       <slot />
+      <div class="split-dots">
+        <HalftoneField scatter />
+      </div>
     </div>
     {hasAside && (
       <div class="split-aside">
@@ -48,9 +52,19 @@ const hasAside = Astro.slots.has("aside");
     position: relative;
   }
 
+  /* Stretched to the box's height, so the footer's halftone band sits at the bottom of the copy side. */
   .split-copy {
-    align-self: start;
-    padding: var(--space-10) var(--space-5);
+    isolation: isolate;
+    padding: var(--space-10) var(--space-5) var(--space-24);
+    position: relative;
+  }
+
+  /* Dots only in the open band under the copy, since small grey text is unreadable over them. */
+  .split-dots {
+    block-size: var(--space-24);
+    inset-block-end: 0;
+    inset-inline: 0;
+    position: absolute;
   }
 
   .split-top {
@@ -95,7 +109,7 @@ const hasAside = Astro.slots.has("aside");
     }
 
     .split-copy {
-      padding: var(--space-8);
+      padding: var(--space-8) var(--space-8) var(--space-24);
     }
 
     .split-aside {
