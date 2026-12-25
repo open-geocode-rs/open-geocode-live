@@ -1,0 +1,4 @@
+# /search became /geocode and /places in the engine; keep old links working.
+/docs/api/operations/search /docs/api/operations/geocode/ 301
+/docs/api/operations/search/ /docs/api/operations/geocode/ 301
+/docs/api/operations/search.md /docs/api/operations/geocode.md 301

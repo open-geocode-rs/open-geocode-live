@@ -1,3 +1,6 @@
-probe {"rule": "og/markup", "file": "src/content/docs/benchmarks.mdx", "after": "## Accuracy\n"}
+probe {"rule": "og/markup", "file": "src/content/docs/probe.mdx", "create": true}
+---
+title: Probe
+---
 
 <p style={`margin-top: ${4}px`}>Probe</p>

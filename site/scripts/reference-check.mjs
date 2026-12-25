@@ -80,7 +80,7 @@ try {
 const contract = JSON.parse(readFileSync(join(site, "src/data/openapi.json"), "utf8"));
 const responses = readFileSync(join(site, "src/content/docs/responses.md"), "utf8");
 for (const code of contract.components.schemas.ErrorCode.enum) {
-  if (!responses.includes(`| \`${code}\` |`)) problems.push(`error code ${code} has no row in src/content/docs/responses.md`);
+  if (!responses.includes(`| \`${code}\` |`)) problems.push(`error code ${code} has no row in the engine's docs/responses.md`);
 }
 
 for (const p of problems) console.log(p);

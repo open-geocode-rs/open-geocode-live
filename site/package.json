@@ -2,6 +2,7 @@
   "name": "open-geocode-site",
   "private": true,
   "type": "module",
+  "packageManager": "bun@1.4.4",
   "scripts": {
     "sync": "bun scripts/sync-engine.mjs",
     "dev": "astro dev",
@@ -45,7 +46,8 @@
     "satteri": "0.10.5",
     "stylelint": "18.0.0",
     "typescript": "5.9.3",
-    "vite": "8.3.5"
+    "vite": "8.3.5",
+    "wrangler": "4.177.0"
   },
   "overrides": {
     "@emnapi/runtime": "1.11.3"

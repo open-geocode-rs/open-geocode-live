@@ -1,0 +1,24 @@
+# Pages answer in HTML or Markdown by Accept, so caches keep the two apart. The Link header points agents at the API's
+# contract, its docs, the API catalog and the site's llms.txt (RFC 8288).
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Vary: Accept
+  Link: </openapi.json>; rel="service-desc"; type="application/json", </docs/api/>; rel="service-doc", </.well-known/api-catalog>; rel="api-catalog", </llms.txt>; rel="describedby"; type="text/plain"
+
+# Hashed filenames, so a changed file is a new URL.
+/_astro/*
+  ! Vary
+  ! Link
+  Cache-Control: public, max-age=31536000, immutable
+
+/install
+  Content-Type: text/plain; charset=utf-8
+
+/install.ps1
+  Content-Type: text/plain; charset=utf-8
+
+# The API catalog (RFC 9727) is built as a file with no extension.
+/.well-known/api-catalog
+  Content-Type: application/linkset+json
