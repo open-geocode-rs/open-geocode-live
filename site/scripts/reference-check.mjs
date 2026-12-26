@@ -41,6 +41,22 @@ try {
       if (!String(e).includes("does not draw yet")) throw e;
     }
   }
+  // A map of objects shows its type and the fields its values share. A map of anything else but plain values stops the build.
+  const map = (/** @type {Record<string, unknown>} */ values) => {
+    const media = operationContent(answering({ type: "object", properties: { areas: { type: "object", additionalProperties: values } } })).responses?.sections?.[0]?.media?.[0];
+    const body = media?.blocks.find((b) => b.kind === "object");
+    return body?.kind === "object" ? body.fields[0] : undefined;
+  };
+  const areas = map({ type: "object", required: ["source"], properties: { source: { type: "string" }, margin_m: { type: "number" } } });
+  const shared = areas?.blocks.find((b) => b.kind === "object");
+  const drawn = { type: areas?.type?.text, fields: shared?.kind === "object" ? shared.fields.map((f) => [f.name, f.type?.text, f.required]) : undefined };
+  if (!same(drawn, { type: "Record<string, object>", fields: [["source", "string", true], ["margin_m", "number", false]] })) problems.push(`a map of objects drew ${JSON.stringify(drawn)}`);
+  try {
+    map({ type: "array", items: { type: "string" } });
+    problems.push("a map of arrays drew a page instead of stopping the build");
+  } catch (e) {
+    if (!String(e).includes("does not draw yet")) throw e;
+  }
   // Arrays of a plain type still draw.
   operationContent(answering({ type: "object", properties: { tags: { type: "array", items: { type: "string", enum: ["a", "b"] } } } }));
 
