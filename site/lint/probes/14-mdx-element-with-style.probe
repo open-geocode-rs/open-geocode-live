@@ -1,2 +1,6 @@
-probe {"rule": "og/content", "file": "src/content/docs/benchmarks.mdx", "after": "## Accuracy\n"}
+probe {"rule": "og/content", "file": "src/content/docs/probe.mdx", "create": true}
+---
+title: Probe
+---
+
 <div style="color: red">Red text</div>

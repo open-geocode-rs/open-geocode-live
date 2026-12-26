@@ -1,3 +1,6 @@
-probe {"rule": "og/markup", "file": "src/content/docs/quickstart.md", "after": "To use another region, choose its ID from the catalog.\n"}
+probe {"rule": "og/markup", "file": "src/content/docs/probe.md", "create": true}
+---
+title: Probe
+---
 
 <p style="margin-top: 4px">Probe</p>

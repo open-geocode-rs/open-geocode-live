@@ -1,3 +1,9 @@
 # Astro build output and generated types.
 dist/
 .astro/
+# Local Cloudflare state and secrets.
+.wrangler/
+.dev.vars*
+# Brought in from the engine's repository by `bun run sync`.
+/src/content/docs/
+/src/data/openapi.json

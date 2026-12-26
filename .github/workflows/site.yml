@@ -14,14 +14,23 @@ jobs:
     defaults:
       run:
         working-directory: site
+    env:
+      ENGINE_DIR: ${{ github.workspace }}/engine
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # The docs, the OpenAPI document and the changelog come from the engine.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: open-geocode-rs/open-geocode
+          path: engine
+          persist-credentials: false
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
-          bun-version: 1.4.4
+          bun-version-file: site/package.json
       - run: bun test deploy/site/demo-proxy.test.ts
         working-directory: .
       - run: bun install --frozen-lockfile
+      - run: bun run sync
       # The system check opens the built system page in a browser to measure it at 390 wide.
       - run: bunx --bun playwright install --with-deps chromium
       - run: bun run lint
@@ -33,3 +42,9 @@ jobs:
       # Drives the dist/ the system check just built.
       - run: bun run check:behaviour --no-build
       - run: bun run build
+      - run: node scripts/hosting-check.mjs
+      # The API's own paths are answered by a server, not by a file.
+      - uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          workingDirectory: site
+          args: --offline --include-fragments --no-progress --root-dir ${{ github.workspace }}/site/dist --index-files index.html --exclude '/dist/api/' dist

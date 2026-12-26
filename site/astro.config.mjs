@@ -71,8 +71,6 @@ export default defineConfig({
         { tag: "meta", attrs: { property: "og:image:height", content: "630" } },
         { tag: "meta", attrs: { property: "og:image:alt", content: "OpenGeocode logo: fast, lightweight, self-hosted geocoding engine in pure Rust." } },
       ],
-      editLink: { baseUrl: "https://github.com/open-geocode-rs/open-geocode-live/edit/main/site/" },
-      lastUpdated: true,
       customCss: [
         "./src/styles/tokens/primitives.css",
         "./src/styles/tokens/roles.css",
